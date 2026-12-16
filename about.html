@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Me — Personal Profile</title>
+  <style>
+    :root {
+      --bg-black: #090c0a;
+      --bg-surface: #101612;
+      --bg-card: #151e18;
+      --green-bright: #39ff88;
+      --green-mid: #16a34a;
+      --green-soft: rgba(57, 255, 136, 0.14);
+      --green-border: rgba(57, 255, 136, 0.28);
+      --text-main: #f3f8f4;
+      --text-muted: #9eb3a5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-black);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.92rem;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green-bright);
+      box-shadow: 0 0 12px var(--green-bright);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--green-bright);
+    }
+
+    /* Main Split Layout (Inspired by Reference Image) */
+    .profile-hero {
+      position: relative;
+      max-width: 1180px;
+      margin: 12px auto 64px;
+      padding: 36px 28px 24px;
+      display: grid;
+      grid-template-columns: minmax(280px, 440px) minmax(0, 1fr);
+      gap: 56px;
+      align-items: center;
+    }
+
+    /* Decorative Green Shapes Behind Portrait */
+    .visual-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .blob-top {
+      position: absolute;
+      top: -12px;
+      left: -14px;
+      width: 210px;
+      height: 170px;
+      background: linear-gradient(135deg, var(--green-bright), var(--green-mid));
+      border-radius: 62% 38% 54% 46% / 48% 58% 42% 52%;
+      opacity: 0.22;
+      z-index: 0;
+    }
+
+    .accent-bar {
+      position: absolute;
+      right: 6px;
+      top: 44px;
+      width: 84px;
+      height: 220px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      border-radius: 18px;
+      z-index: 0;
+    }
+
+    .blob-bottom {
+      position: absolute;
+      bottom: -16px;
+      right: -10px;
+      width: 220px;
+      height: 150px;
+      background: radial-gradient(circle at center, rgba(57, 255, 136, 0.26), transparent 72%);
+      border-radius: 44% 56% 38% 62% / 60% 42% 58% 40%;
+      z-index: 0;
+    }
+
+    .portrait-frame {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--green-border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Right Content Column */
+    .intro-column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      color: var(--green-bright);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .greeting {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.12;
+      color: var(--text-main);
+    }
+
+    .greeting span {
+      color: var(--green-bright);
+    }
+
+    .role-subtitle {
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      font-weight: 600;
+      color: var(--green-bright);
+      margin-top: -6px;
+    }
+
+    .bio-copy {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 60ch;
+    }
+
+    .bio-copy + .bio-copy {
+      margin-top: -4px;
+    }
+
+    /* Primary & Resource Hyperlinks */
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: var(--green-bright);
+      color: #061109;
+      font-weight: 700;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 24px rgba(57, 255, 136, 0.35);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--green-border);
+      font-weight: 600;
+      font-size: 0.86rem;
+      text-decoration: none;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--green-bright);
+      color: var(--green-bright);
+      background: var(--green-soft);
+    }
+
+    /* Contact & Quick Hyperlink Row */
+    .meta-links {
+      margin-top: 8px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(57, 255, 136, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-email {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .contact-email a {
+      color: var(--text-main);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid var(--green-border);
+      padding-bottom: 2px;
+    }
+
+    .contact-email a:hover {
+      color: var(--green-bright);
+      border-color: var(--green-bright);
+    }
+
+    .doc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .doc-chip-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--green-border);
+      color: var(--green-bright);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .doc-chip-link:hover {
+      background: var(--green-soft);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 900px) {
+      .profile-hero {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        margin-top: 0;
+      }
+
+      .visual-stage {
+        max-width: 380px;
+        margin: 0 auto;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="brand-badge">
+      <span class="brand-dot"></span>
+      <span>[Your Name / E-Portfolio]</span>
+    </a>
+    <nav class="nav-links" aria-label="Profile navigation">
+      <a href="index.html">E-Portfolio Home</a>
+      <a href="aboutme.html" class="active">About Me</a>
+      <a href="#cv-link">CV</a>
+      <a href="#researches-link">Researches</a>
+    </nav>
+  </header>
+
+  <main id="about" class="profile-hero">
+    <!-- Left Visual Column -->
+    <div class="visual-stage">
+      <div class="blob-top" aria-hidden="true"></div>
+      <div class="accent-bar" aria-hidden="true"></div>
+      <div class="blob-bottom" aria-hidden="true"></div>
+      <div class="portrait-frame">
+        <img
+          src="https://cdn.prod.website-files.com/6b0e2d69d734c9e6a330372c/6b0e30f1c2ac59656befcefb_vantar-hero-portrait.avif"
+          alt="Portrait of [Your Name]"
+        />
+      </div>
+    </div>
+
+    <!-- Right Intro & Hyperlinks Column -->
+    <div class="intro-column">
+      <div class="eyebrow">About Me</div>
+      <h1 class="greeting">Hello, I&apos;m <span>[Your Name]</span></h1>
+      <div class="role-subtitle">[Your Program / Role — e.g., BS Student &amp; Researcher]</div>
+
+      <p class="bio-copy">
+        [Write your first paragraph here: your background, academic focus, what drives your work, and the kinds of problems or topics
