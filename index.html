@@ -1,1301 +1,560 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-wf-page="che-eportfolio-home" data-wf-site="diliman-che-eportfolio" lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>HARI CO. - Build Your Bracelet</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta charset="utf-8"/>
+  <title>BS ChE E-Portfolio — Diliman Chemical Engineering</title>
+  <meta content="An electronic personal record of learning outcomes, graduate attribute artifacts (WA1–WA11), and verified engineering work for BS Chemical Engineering." name="description"/>
+  <meta content="BS ChE E-Portfolio — Diliman Chemical Engineering" property="og:title"/>
+  <meta content="An electronic personal record of learning outcomes, graduate attribute artifacts (WA1–WA11), and verified engineering work for BS Chemical Engineering." property="og:description"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <link href="https://cdn.prod.website-files.com/6b0e2d69d734c9e6a330372c/css/vantar.webflow.shared.e1ed4547c.css" rel="stylesheet" type="text/css"/>
   <style>
-    body {
-      margin: 0;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 400;
-      color: #333;
-      padding: 20px;
-      background-color: #fafafa;
+    html:not(.w-mod-ix3) :is(.work-card, .step-card, .case-card, .post-card, .service-card, .plan-card, .team-card, .value-card, .result-card, .faq-item, .include-card, .gallery-shot, .story-card, .featured-card, .award-row, .hero-line, .hero-intro, .stat-card, .showreel, .trusted-row, .heading-page, .page-intro, .chip) {
+      visibility: visible !important;
     }
-
-    header {
-      text-align: center;
-      padding: 10px 0;
-      background-color: #660E94;
-      color: white;
+    .gallery-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
     }
-
-    header img {
-      height: 200px;
-      width: 200px;
-      border-radius: 50%;
-      object-fit: cover;
+    @media (max-width: 991px) {
+      .gallery-grid-3 {
+        grid-template-columns: 1fr;
+      }
     }
-
-    .builder-container {
-      max-width: 1000px;
-      margin: 0 auto;
+    .about-heading-link {
+      color: inherit;
+      text-decoration: none;
+      display: inline-block;
     }
-
-    .summary-bar {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: #660E94;
-      padding: 15px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .summary-content {
-      background: #fff;
-      border-radius: 15px;
-      padding: 15px 20px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 15px;
-      width: 100%;
-      max-width: 900px;
-    }
-
-    .bracelet {
-      display: flex;
-      flex-wrap: nowrap;
-      justify-content: center;
-      border: 1px solid #ccc;
-      padding: 10px;
-      min-height: 50px;
-      background-color: #f0f0f0;
-      border-radius: 8px;
-      overflow-x: auto;
-      width: 100%;
-      scroll-behavior: smooth;
-    }
-
-    #braceletPlaceholder {
-      font-size: 1rem;
-      font-weight: 600;
-      color: #666;
-      text-align: center;
-      width: 100%;
-      padding: 15px;
-      background: #fafafa;
-      border-radius: 8px;
-    }
-
-    .bracelet-item {
-      position: relative;
-      margin-right: -4px;
-    }
-
-    .bracelet-item img {
-      width: 50px;
-      height: auto;
-      aspect-ratio: 2277 / 2077;
-      background-color: #fff;
-      object-fit: contain;
-      cursor: pointer;
-      border: none;
-    }
-
-    .remove-btn {
-      position: absolute;
-      top: -8px;
-      right: -8px;
-      background: red;
-      color: white;
-      border: none;
-      border-radius: 50%;
-      width: 16px;
-      height: 16px;
-      font-size: 12px;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .bracelet-item:hover .remove-btn {
-      display: flex;
-    }
-
-    button {
-      margin: 5px;
-      padding: 10px 15px;
-      background-color: #660E94;
-      color: white;
-      border: none;
-      cursor: pointer;
-      border-radius: 5px;
-      font-weight: bold;
-    }
-
-    button:hover {
-      background-color: #444;
-    }
-
-    .total {
-      font-size: 1.2rem;
-      font-weight: bold;
-      color: #000;
-      text-align: center;
-    }
-
-    .metal-buttons {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-    }
-
-    .metal-buttons button.active {
-      background-color: #444;
-      border: 2px solid #000;
-    }
-
-    .controls {
-      text-align: center;
-      margin: 20px 0;
-    }
-
-    .category {
-      margin-bottom: 30px;
-    }
-
-    .category h2 {
-      font-size: 1.2rem;
-      text-align: center;
-      color: #333;
-      margin-bottom: 10px;
-      text-transform: uppercase;
-    }
-
-    .charm-menu {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      scroll-behavior: smooth;
-    }
-
-    .charm {
-      width: 60px;
-      height: auto;
-      aspect-ratio: 2277 / 2077;
-      border: 1px solid #999;
-      cursor: pointer;
-      object-fit: cover;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .charm:hover {
-      transform: scale(1.1);
-      border-color: #000;
-    }
-
-    .info-box {
-      margin-top: 40px;
-      background-color: #f8f8f8;
-      padding: 20px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      max-width: 600px;
-      margin-left: auto;
-      margin-right: auto;
-      text-align: center;
-    }
-
-    .info-box h3 {
-      margin-bottom: 10px;
-      text-transform: uppercase;
-      color: #000;
-    }
-
-    .info-box p {
-      margin: 5px 0;
-      font-size: 1rem;
-      color: #333;
-    }
-
-    #braceletCodeBox {
-      text-align: center;
-      margin: 10px auto;
-      max-width: 600px;
-    }
-
-    #braceletCode {
-      padding: 10px;
-      background: #f1f1f1;
-      border: 1px dashed #aaa;
-      border-radius: 5px;
-      font-size: 1rem;
-      margin-top: 5px;
-      word-wrap: break-word;
-    }
-
-    #copyMsg {
-      color: green;
-      font-size: 0.9rem;
-      margin-top: 5px;
-    }
-
-    .category-card {
-      background: linear-gradient(135deg, #fff, #fefefe);
-      border-radius: 20px;
-      padding: 20px;
-      margin: 30px auto;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-      max-width: 1200px;
-      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
-      cursor: pointer;
+    .about-heading-link:hover {
+      opacity: 0.85;
+      text-decoration: underline;
+      text-underline-offset: 6px;
     }
   </style>
+  <script type="text/javascript">
+    !function(o,c){var n=c.documentElement,t=" w-mod-";n.className+=t+"js",("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch")}(window,document);
+  </script>
 </head>
 <body>
-  <header>
-    <img src="https://i.imgur.com/DaArsuI.jpeg" alt="TRINK'D Logo">
-    <p>Build. Create. Connect.</p>
-  </header>
-
-  <!-- Summary bar moved OUTSIDE of builder-container -->
-  <div class="summary-bar">
-    <div class="summary-content">
-      <div class="bracelet" id="bracelet"></div>
-      <div id="metalPlaceholder" style="text-align:center; font-weight:600; color:#666; margin-top:5px;">
-        Please choose SILVER or GOLD first
+  <div class="page-wrapper">
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container">
+        <div class="header-bar">
+          <a href="#top" aria-label="BS ChE E-Portfolio home" class="logo-link w-inline-block w--current">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 32 32" height="32" width="32" class="logo-mark">
+              <rect fill="#7B1113" rx="10" height="32" width="32"></rect>
+              <path stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6" stroke="#F4F3EE" d="M10 8H22L13 24H22"></path>
+            </svg>
+            <div class="logo-text">ChE E-Portfolio</div>
+          </a>
+          <nav class="nav-pill" aria-label="Primary navigation">
+            <a href="#overview" class="nav-link">About me</a>
+            <a href="#attributes" class="nav-link">WA1–WA11</a>
+            <a href="#work" class="nav-link">Projects</a>
+            <a href="#process" class="nav-link">Key events</a>
+            <a href="#reflections" class="nav-link">Kind words</a>
+          </nav>
+          <div class="header-actions">
+            <a href="#attributes" data-wf--button--variant="primary" class="button w-inline-block">
+              <div>Explore WA1–WA11</div>
+              <div class="button-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" height="16" width="16" class="icon-arrow">
+                  <path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke="currentColor" d="M4 12L12 4M12 10.5V4H5.5"></path>
+                </svg>
+              </div>
+            </a>
+          </div>
+        </div>
       </div>
+    </header>
 
-      <div class="metal-buttons">
-        <button onclick="selectMetal('SILVER')" id="silverBtn">SILVER</button>
-        <button onclick="selectMetal('GOLD')" id="goldBtn">GOLD</button>
+    <!-- Hero Section -->
+    <section id="top" class="section-hero">
+      <div class="hero-media">
+        <img src="https://cdn.prod.website-files.com/6b0e2d69d734c9e6a330372c/6b0e30f1c2ac59656befcefb_vantar-hero-portrait.avif" loading="lazy" width="1360" height="1864" alt="Student researcher in laboratory setting" class="hero-media-image"/>
+        <div class="hero-fade"></div>
       </div>
+      <div class="container">
+        <div class="hero-content">
+          <div class="chip">
+            <div class="chip-dot"></div>
+            <div>Diliman Chemical Engineering · 2021 IEA Graduate Attributes</div>
+          </div>
+          <h1 class="hero-heading">
+            <span class="hero-line">Evidence of growth,</span>
+            <span class="hero-line">
+              <img src="https://cdn.prod.website-files.com/6b0e2d69d734c9e6a330372c/6b0e30f1954a7c98ac4b1328_vantar-hero-capsule.avif" loading="lazy" width="520" height="240" alt="Engineering showcase preview" class="hero-capsule"/>built through
+            </span>
+            <span class="hero-line">verified <span class="text-accent">artifacts.</span></span>
+          </h1>
+          <div class="hero-bottom">
+            <div class="hero-intro">
+              <p class="text-large">
+                An electronic personal record documenting continuous achievement of learning outcomes and competencies across coursework, laboratory investigations, design projects, and reflections.
+              </p>
+              <div class="button-row">
+                <a href="#attributes" data-wf--button--variant="primary" class="button w-inline-block">
+                  <div>See WA1–WA11</div>
+                  <div class="button-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" height="16" width="16" class="icon-arrow">
+                      <path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke="currentColor" d="M4 12L12 4M12 10.5V4H5.5"></path>
+                    </svg>
+                  </div>
+                </a>
+                <a href="#work" data-wf--button--variant="secondary" class="button w-variant-da624ee6-bf31-15a7-9317-131e2d6bf8ee w-inline-block">
+                  <div>Featured Projects</div>
+                  <div class="button-icon w-variant-da624ee6-bf31-15a7-9317-131e2d6bf8ee">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" height="16" width="16" class="icon-arrow">
+                      <path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke="currentColor" d="M4 12L12 4M12 10.5V4H5.5"></path>
+                    </svg>
+                  </div>
+                </a>
+                <a href="#overview" data-wf--button--variant="secondary" class="button w-variant-da624ee6-bf31-15a7-9317-131e2d6bf8ee w-inline-block">
+                  <div>About Me</div>
+                  <div class="button-icon w-variant-da624ee6-bf31-15a7-9317-131e2d6bf8ee">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" height="16" width="16" class="icon-arrow">
+                      <path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke="currentColor" d="M4 12L12 4M12 10.5V4H5.5"></path>
+                    </svg>
+                  </div>
+                </a>
+              </div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-card">
+                <div class="stat-number">11</div>
+                <div class="stat-label">graduate attributes (WA1–WA11)</div>
+              </div>
+              <div class="stat-card is-violet">
+                <div class="stat-number">Php 5k</div>
+                <div class="stat-label">1st prize · E-Portfolio Challenge</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number">Php 3k / 2k</div>
+                <div class="stat-label">2nd &amp; 3rd place recognition</div>
+              </div>
+            </div>
+          </div>
+          <div class="trusted-row">
+            <div class="trusted-label">Aligned standards</div>
+            <div class="brand-name">IEA</div>
+            <div class="brand-name">PTC</div>
+            <div class="brand-name">CHED</div>
+            <div class="brand-name">PIChE</div>
+            <div class="brand-name">UP Diliman ChE</div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <div class="total">
-  Charms: <span id="charmCount">0</span>
-</div>
+    <!-- Marquee -->
+    <section aria-label="Graduate Attributes" class="section-marquee">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <div class="marquee-text">WA1 Engineering Knowledge</div>
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 26 26" height="26" width="26" class="marquee-spark"><path fill="currentColor" d="M13 0C13.78 7.28 18.72 12.22 26 13C18.72 13.78 13.78 18.72 13 26C12.22 18.72 7.28 13.78 0 13C7.28 12.22 12.22 7.28 13 0Z"></path></svg>
+          <div class="marquee-text">WA2 Problem Analysis</div>
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 26 26" height="26" width="26" class="marquee-spark"><path fill="currentColor" d="M13 0C13.78 7.28 18.72 12.22 26 13C18.72 13.78 13.78 18.72 13 26C12.22 18.72 7.28 13.78 0 13C7.28 12.22 12.22 7.28 13 0Z"></path></svg>
+          <div class="marquee-text">WA3 Design &amp; Development</div>
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 26 26" height="26" width="26" class="marquee-spark"><path fill="currentColor" d="M13 0C13.78 7.28 18.72 12.22 26 13C18.72 13.78 13.78 18.72 13 26C12.22 18.72 7.28 13.78 0 13C7.28 12.22 12.22 7.28 13 0Z"></path></svg>
+          <div class="marquee-text">WA4 Investigation</div>
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 26 26" height="26" width="26" class="marquee-spark"><path fill="currentColor" d="M13 0C13.78 7.28 18.72 12.22 26 13C18.72 13.78 13.78 18.72 13 26C12.22 18.72 7.28 13.78 0 13C7.28 12.22 12.22 7.28 13 0Z"></path></svg>
+          <div class="marquee-text">WA5 Digital Tools Usage</div>
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 26 26" height="26" width="26" class="marquee-spark"><path fill="currentColor" d="M13 0C13.78 7.28 18.72 12.22 26 13C18.72 13.78 13.78 18.72 13 26C12.22 18.72 7.28 13.78 0 13C7.28 12.22 12.22 7.28 13 0Z"></path></svg>
+          <div class="marquee-text">WA6–WA11 Practice &amp; Ethics</div>
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 26 26" height="26" width="26" class="marquee-spark"><path fill="currentColor" d="M13 0C13.78 7.28 18.72 12.22 26 13C18.72 13.78 13.78 18.72 13 26C12.22 18.72 7.28 13.78 0 13C7.28 12.22 12.22 7.28 13 0Z"></path></svg>
+        </div>
+      </div>
+    </section>
 
-    </div>
+    <!-- About Me Section -->
+    <section id="overview" class="section-studio">
+      <div class="container">
+        <div class="studio-wrap">
+          <div class="studio-top">
+            <div class="studio-left">
+              <div class="tag-meta" style="margin-bottom: 0.5rem;">about me</div>
+              <div class="chip">
+                <div class="chip-dot"></div>
+                <div>Personal Profile</div>
+              </div>
+              <h2 class="heading-large">
+                <a href="/personal-profile.html" class="about-heading-link">
+                  ABOUT ME ↗
+                </a>
+              </h2>
+            </div>
+            <div class="studio-right">
+              <p class="text-large is-relaxed">
+                [Write a short introduction about yourself, your academic journey, your interests, and what this e-portfolio documents across your courses and projects.]
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WA1–WA11 Section -->
+    <section id="attributes" class="section-services">
+      <div class="container">
+        <div class="services-wrap">
+          <div class="section-header">
+            <div class="title-group">
+              <div class="chip">
+                <div class="chip-dot"></div>
+                <div>Graduate Attributes</div>
+              </div>
+              <h2 class="heading-section">WA1–WA11: Eleven graduate attributes for BS ChE.</h2>
+            </div>
+            <a href="#work" data-wf--button--variant="secondary" class="button w-variant-da624ee6-bf31-15a7-9317-131e2d6bf8ee w-inline-block">
+              <div>View Artifacts</div>
+              <div class="button-icon w-variant-da624ee6-bf31-15a7-9317-131e2d6bf8ee">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" height="16" width="16" class="icon-arrow"><path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke="currentColor" d="M4 12L12 4M12 10.5V4H5.5"></path></svg>
+              </div>
+            </a>
+          </div>
+          <div class="service-list">
+            <div class="w-dyn-list">
+              <div role="list" class="w-dyn-items">
+                <div role="listitem" class="w-dyn-item">
+                  <a href="#work" class="service-row w-inline-block">
+                    <div class="service-index">WA1</div>
+                    <h3 class="service-title">Engineering Knowledge</h3>
+                    <div class="service-detail">
+                      <p class="service-desc">Applying math, natural sciences, and chemical engineering fundamentals to solve complex engineering problems.</p>
+                      <div class="tag-row"><div class="tag">Math &amp; Science</div><div class="tag">ChE Fundamentals</div></div>
+                    </div>
+                    <div class="arrow-circle"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" height="20" width="20" class="icon-medium"><path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.4" stroke="currentColor" d="M4 12L12 4M12 10.5V4H5.5"></path></svg></div>
+                  </a>
+                </div>
+
+                <div role="listitem" class="w-dyn-item">
+                  <a href="#work" class="service-row w-inline-block">
+                    <div class="service-index">WA2</div>
+                    <h3 class="service-title">Problem Analysis</h3>
+                    <div class="service-detail">
+                      <p class="service-desc">Identifying, formulating, researching literature, and analyzing complex problems using first principles.</p>
+                      <div class="tag-row"><div class="tag">Analysis</div><div class="tag">First Principles</div></div>
+                    </div>
+                    <div class="arrow-circle"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" height="20" width="20" class="icon-medium"><path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.4" stroke="currentColor" d="M4 12L12 4M12 10.5V4H5.5"></path></svg></div>
+                  </a>
+                </div>
+
+                <div role="listitem" class="w-dyn-item">
+                  <a href="#work" class="service-row w-inline-block">
+                    <div class="service-index">WA3</div>
+                    <h3 class="service-title">Design &amp; Development of Solutions</h3>
+                    <div class="service-detail">
+                      <p class="service-desc">Designing solutions for complex problems and systems that meet specified needs with appropriate considerations.</p>
+                      <div class="tag-row"><div class="tag">Process Design</div><div class="tag">Systems</div></div>
+                    </div>
+                    <div class="arrow-circle"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" height="20" width="20" class="icon-medium"><path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.4" stroke="currentColor" d="M4 12L12 4M12 10.5V4H5.5"></path></svg></div>
+                  </a>
+                </div>
+
+                <div role="listitem" class="w-dyn-item">
+                  <a href="#work" class="service-row w-inline-block">
+                    <div class="service-index">WA4</div>
+                    <h3 class="service-title">Investigation</h3>
+                    <div class="service-detail">
+                      <p class="service-desc">Conducting investigations of complex problems using research-based knowledge, experiments, and data interpretation.</p>
+                      <div class="tag-row"><div class="tag">Experiments</div><div class="tag">Data &amp; Synthesis</div></div>
+                    </div>
+                    <div class="arrow-circle"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" height="20" width="20" class="icon-medium"><path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.4" stroke="currentColor" d="M4 12L12 4M12 10.5V4H5.5"></path></svg></div>
+                  </a>
+                </div>
+
+                <div role="listitem" class="w-dyn-item">
+                  <a href="#work" class="service-row w-inline-block">
+                    <div class="service-index">WA5</div>
+                    <h3 class="service-title">Digital Tools Usage</h3>
+                    <div class="service-detail">
+                      <p class="service-desc">Creating, selecting, and applying appropriate techniques, resources, and modern engineering/IT tools.</p>
+                      <div class="tag-row"><div class="tag">Modeling</div><div class="tag">Computation</div></div>
+                    </div>
+                    <div class="arrow-circle"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" height="20" width="20" class="icon-medium"><path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.4" stroke="currentColor" d="M4 12L12 4M12 10.5V4H5.5"></path></svg></div>
+                  </a>
+                </div>
+
+                <div role="listitem" class="w-dyn-item">
+                  <a href="#work" class="service-row w-inline-block">
+                    <div class="service-index">WA6</div>
+                    <h3 class="service-title">The Engineering &amp; The World</h3>
+                    <div class="service-detail">
+                      <p class="service-desc">Analyzing societal, health, safety, legal, and cultural impacts and sustainable development considerations.</p>
+                      <div class="tag-row"><div class="tag">Sustainability</div><div class="tag">Societal Impact</div></div>
+                    </div>
+                    <div class="arrow-circle"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" height="20" width="20" class="icon-medium"><path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.4" stroke="currentColor" d="M4 12L12 4M12 10.5V4H5.5"></path></svg></div>
+                  </a>
+                </div>
+
+                <div role="listitem" class="w-dyn-item">
+                  <a href="#work" class="service-row w-inline-block">
+                    <div class="service-index">WA7</div>
+                    <h3 class="service-title">Ethics</h3>
+                    <div class="service-detail">
+                      <p class="service-desc">Applying ethical principles and committing to professional ethics, responsibilities, and norms of practice.</p>
+                      <div class="tag-row"><div class="tag">Integrity</div><div class="tag">Responsibility</div></div>
+                    </div>
+                    <div class="arrow-circle"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" height="20" width="20" class="icon-medium"><path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.4" stroke="currentColor" d="M4 12L12 4M12 10.5V4H5.5"></path></svg></div>
+                  </a>
+                </div>
+
+                <div role="listitem" class="w-dyn-item">
+                  <a href="#work" class="service-row w-inline-block">
+                    <div class="service-index">WA8</div>
+                    <h3 class="service-title">Individual &amp; Collaborative Work</h3>
+                    <div class="service-detail">
+                      <p class="service-desc">Functioning effectively as an individual and as a member or leader in diverse and multidisciplinary teams.</p>
+                      <div class="tag-row"><div class="tag">Teamwork</div><div class="tag">Leadership</div></div>
+                    </div>
+                    <div class="arrow-circle"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" height="20" width="20" class="icon-medium"><path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.4" stroke="currentColor" d="M4 12L12 4M12 10.5V4H5.5"></path></svg></div>
+                  </a>
+                </div>
+
+                <div role="listitem" class="w-dyn-item">
+                  <a href="#work" class="service-row w-inline-block">
+                    <div class="service-index">WA9</div>
+                    <h3 class="service-title">Communication</h3>
+                    <div class="service-detail">
+                      <p class="service-desc">Communicating effectively on complex engineering activities with the engineering community and society at large.</p>
+                      <div class="tag-row"><div class="tag">Technical Writing</div><div class="tag">Presentations</div></div>
+                    </div>
+                    <div class="arrow-circle"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" height="20" width="20" class="icon-medium"><path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.4" stroke="currentColor" d="M4 12L12 4M12 10.5V4H5.5"></path></svg></div>
+                  </a>
+                </div>
+
+                <div role="listitem" class="w-dyn-item">
+                  <a href="#work" class="service-row w-inline-block">
+                    <div class="service-index">WA10</div>
+                    <h3 class="service-title">Project Management</h3>
+                    <div class="service-detail">
+                      <p class="service-desc">Demonstrating knowledge and understanding of engineering management principles and economic decision-making.</p>
+                      <div class="tag-row"><div class="tag">Planning</div><div class="tag">Execution</div></div>
+                    </div>
+                    <div class="arrow-circle"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" height="20" width="20" class="icon-medium"><path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.4" stroke="currentColor" d="M4 12L12 4M12 10.5V4H5.5"></path></svg></div>
+                  </a>
+                </div>
+
+                <div role="listitem" class="w-dyn-item">
+                  <a href="#work" class="service-row w-inline-block">
+                    <div class="service-index">WA11</div>
+                    <h3 class="service-title">Life-Long Learning</h3>
+                    <div class="service-detail">
+                      <p class="service-desc">Recognizing the need for and engaging in independent and life-long learning in a changing technological context.</p>
+                      <div class="tag-row"><div class="tag">Self-Directed</div><div class="tag">Continuous Growth</div></div>
+                    </div>
+                    <div class="arrow-circle"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" height="20" width="20" class="icon-medium"><path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.4" stroke="currentColor" d="M4 12L12 4M12 10.5V4H5.5"></path></svg></div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects We're Proud Of (2 Projects) -->
+    <section id="work" class="section-work">
+      <div class="container">
+        <div class="section-stack">
+          <div class="section-header">
+            <div class="title-group">
+              <div class="chip">
+                <div class="chip-dot"></div>
+                <div>Selected work</div>
+              </div>
+              <h2 class="heading-section">Recent projects we’re proud of.</h2>
+            </div>
+            <a href="#all-projects-link" data-wf--button--variant="secondary" class="button w-variant-da624ee6-bf31-15a7-9317-131e2d6bf8ee w-inline-block">
+              <div>All projects</div>
+              <div class="button-icon w-variant-da624ee6-bf31-15a7-9317-131e2d6bf8ee">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" height="16" width="16" class="icon-arrow"><path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke="currentColor" d="M4 12L12 4M12 10.5V4H5.5"></path></svg>
+              </div>
+            </a>
+          </div>
+          <div class="work-grid">
+            <div class="work-column">
+              <div class="w-dyn-list">
+                <div role="list" class="w-dyn-items">
+                  <div role="listitem" class="w-dyn-item">
+                    <a href="#project-1-link" class="work-card w-inline-block">
+                      <div class="work-cover-wrap">
+                        <img src="https://cdn.prod.website-files.com/6b0e3826d8050ef6550a2dd3/6b0e395abbf40eaed7d9d1c9_6b0e38d2a08908c4c4f4d630_vantar-project-orbit.webp" loading="lazy" width="800" height="600" alt="Project 1 preview" class="work-cover is-tall"/>
+                      </div>
+                      <div class="work-meta">
+                        <div class="work-meta-text">
+                          <h3 class="work-title">[Project Title 1]</h3>
+                          <div class="work-category">[Short project description / WA tag]</div>
+                        </div>
+                        <div class="work-year">2026</div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="work-column is-offset">
+              <div class="w-dyn-list">
+                <div role="list" class="w-dyn-items">
+                  <div role="listitem" class="w-dyn-item">
+                    <a href="#project-2-link" class="work-card w-inline-block">
+                      <div class="work-cover-wrap">
+                        <img src="https://cdn.prod.website-files.com/6b0e3826d8050ef6550a2dd3/6b0e395abbf40eaed7d9d1cc_6b0e38d3e96ef498f5d04c6d_vantar-project-northwind.webp" loading="lazy" width="800" height="600" alt="Project 2 preview" class="work-cover"/>
+                      </div>
+                      <div class="work-meta">
+                        <div class="work-meta-text">
+                          <h3 class="work-title">[Project Title 2]</h3>
+                          <div class="work-category">[Short project description / WA tag]</div>
+                        </div>
+                        <div class="work-year">2026</div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Events Section -->
+    <section id="process" class="section-process">
+      <div class="container">
+        <div class="section-stack">
+          <div class="section-header">
+            <div class="title-group">
+              <div class="chip">
+                <div class="chip-dot"></div>
+                <div>key events</div>
+              </div>
+              <h2 class="heading-section">Key events &amp; milestones.</h2>
+            </div>
+            <a href="#key-events-link" data-wf--button--variant="secondary" class="button w-variant-da624ee6-bf31-15a7-9317-131e2d6bf8ee w-inline-block">
+              <div>All key events</div>
+              <div class="button-icon w-variant-da624ee6-bf31-15a7-9317-131e2d6bf8ee">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" height="16" width="16" class="icon-arrow"><path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke="currentColor" d="M4 12L12 4M12 10.5V4H5.5"></path></svg>
+              </div>
+            </a>
+          </div>
+
+          <div class="gallery-grid-3">
+            <a href="#event-link-1" class="work-card w-inline-block">
+              <div class="work-cover-wrap">
+                <img src="https://cdn.prod.website-files.com/6b0e32b17075e4b91793e62b_vantar-studio-workshop.avif" loading="lazy" width="800" height="600" alt="Key event 1 picture" class="work-cover"/>
+              </div>
+              <div class="work-meta">
+                <div class="work-meta-text">
+                  <h3 class="work-title">[Key Event Title 1]</h3>
+                  <div class="work-category">[Short description of picture 1]</div>
+                </div>
+                <div class="work-year">2026</div>
+              </div>
+            </a>
+
+            <a href="#event-link-2" class="work-card w-inline-block">
+              <div class="work-cover-wrap">
+                <img src="https://cdn.prod.website-files.com/6b0e32b150b9d1b85fe6a69a_vantar-studio-space.avif" loading="lazy" width="800" height="600" alt="Key event 2 picture" class="work-cover"/>
+              </div>
+              <div class="work-meta">
+                <div class="work-meta-text">
+                  <h3 class="work-title">[Key Event Title 2]</h3>
+                  <div class="work-category">[Short description of picture 2]</div>
+                </div>
+                <div class="work-year">2026</div>
+              </div>
+            </a>
+
+            <a href="#event-link-3" class="work-card w-inline-block">
+              <div class="work-cover-wrap">
+                <img src="https://cdn.prod.website-files.com/6b0e3826d8050ef6550a2dd3/6b0e395abbf40eaed7d9d1cf_6b0e38d3cf0625ecbdb6046c_vantar-project-halden.webp" loading="lazy" width="800" height="600" alt="Key event 3 picture" class="work-cover"/>
+              </div>
+              <div class="work-meta">
+                <div class="work-meta-text">
+                  <h3 class="work-title">[Key Event Title 3]</h3>
+                  <div class="work-category">[Short description of picture 3]</div>
+                </div>
+                <div class="work-year">2026</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kind Words Section -->
+    <section id="reflections" class="section-testimonials">
+      <div class="container">
+        <div class="section-stack">
+          <div class="section-header">
+            <div class="title-group">
+              <div class="chip">
+                <div class="chip-dot"></div>
+                <div>Kind words</div>
+              </div>
+              <h2 class="heading-section">Encouragement from friends along the way.</h2>
+            </div>
+          </div>
+          <div class="testimonial-layout">
+            <div class="featured-quote">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 36" height="36" width="48" class="quote-icon">
+                <path fill="currentColor" d="M0 36V20.5C0 9 6 2 18 0L20 5.5C13.5 7.5 10.5 11.5 10 17H19V36H0ZM28 36V20.5C28 9 34 2 46 0L48 5.5C41.5 7.5 38.5 11.5 38 17H47V36H28Z"></path>
+              </svg>
+              <p class="featured-text">
+                "[Paste your friend's encouraging quote about staying in the program here.]"
+              </p>
+              <div class="author">
+                <img src="https://cdn.prod.website-files.com/6b0e2d69d734c9e6a330372c/6b0e38d364b4924c363b2316_vantar-client-maya.webp" loading="lazy" width="200" height="200" alt="Friend 1 portrait" class="author-avatar"/>
+                <div class="author-text">
+                  <div class="author-name">[Friend Name 1]</div>
+                  <div class="author-role">[Friend's note / Batch or role]</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="quote-stack">
+              <div class="quote-card">
+                <p class="featured-text">
+                  "[Paste a second friend's encouraging quote here.]"
+                </p>
+                <div class="author" style="margin-top: 1rem;">
+                  <div class="author-text">
+                    <div class="author-name">[Friend Name 2]</div>
+                    <div class="author-role">[Friend's note / Batch or role]</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="quote-card">
+                <p class="featured-text">
+                  "[Paste a third friend's encouraging quote here.]"
+                </p>
+                <div class="author" style="margin-top: 1rem;">
+                  <div class="author-text">
+                    <div class="author-name">[Friend Name 3]</div>
+                    <div class="author-role">[Friend's note / Batch or role]</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer" style="padding: 3rem 0; border-top: 1px solid rgba(255,255,255,0.12);">
+      <div class="container">
+        <div class="header-bar">
+          <div class="logo-text">BS ChE E-Portfolio · Diliman Chemical Engineering</div>
+          <div class="tag-meta">WA1–WA11 Graduate Attributes</div>
+        </div>
+      </div>
+    </footer>
   </div>
-
-  <div class="builder-container">
-    <div class="controls">
-      <button onclick="clearBracelet()">Clear Bracelet</button>
-      <button onclick="generateBraceletCode()">Copy Bracelet Code</button>
-    </div>
-
-    <div id="braceletCodeBox">
-      <strong>Copy your bracelet code and send it to us ♥</strong>
-      <div id="braceletCode">...</div>
-      <div id="copyMsg"></div>
-    </div>
-
-    <hr style="border: none; border-top: 2px dashed #aaa; margin: 40px auto 30px; width: 80%;">
-
-    <div style="text-align: center; margin-bottom: 10px;">
-      <h2 style="font-size: 1.4rem; text-transform: uppercase; color: #000000;">Choose your charms here:</h2>
-    </div>
-
-    <!-- Category: Plain -->
-    <div class="category-card">
-      <h2>PLAIN</h2>
-      <div class="charm-menu">
-        <!-- Charm 71 -->
-        <img src="https://raw.githubusercontent.com/TRINKDPH/italiancharmimages/main/71.webp"
-          class="charm"
-          data-price="10"
-          data-gold-price="20"
-          data-name="0"
-          data-silver="https://raw.githubusercontent.com/TRINKDPH/italiancharmimages/main/71.webp"
-          data-gold="https://raw.githubusercontent.com/TRINKDPH/italiancharmimagesgold/main/71.webp"
-          loading="lazy">
-
-        <!-- Charm 72 -->
-        <img src="https://raw.githubusercontent.com/TRINKDPH/italiancharmimages/main/72.webp"
-          class="charm"
-          data-price="35"
-          data-gold-price="45"
-          data-name="00"
-          data-silver="https://raw.githubusercontent.com/TRINKDPH/italiancharmimages/main/72.webp"
-          data-gold="https://raw.githubusercontent.com/TRINKDPH/italiancharmimagesgold/main/72.webp"
-          loading="lazy">
-      </div>
-    </div>
-  </div>
-
-  <script>
-  const bracelet = document.getElementById('bracelet');
-  const charmCountDisplay = document.getElementById('charmCount');
-  const codeDisplay = document.getElementById('braceletCode');
-  const copyMsg = document.getElementById('copyMsg');
-  let selectedMetal = null;
-  let braceletItems = [];
-
-  function _resetBraceletCodeDisplay() {
-    codeDisplay.textContent = '...';
-    copyMsg.textContent = '';
-  }
-
-  function selectMetal(metal) {
-    if (metal !== 'SILVER' && metal !== 'GOLD') return;
-    selectedMetal = metal;
-
-    document.getElementById('silverBtn').classList.remove('active');
-    document.getElementById('goldBtn').classList.remove('active');
-
-    if (metal === 'SILVER') document.getElementById('silverBtn').classList.add('active');
-    else document.getElementById('goldBtn').classList.add('active');
-
-    const placeholder = document.getElementById('metalPlaceholder');
-    if (placeholder) placeholder.style.display = 'none';
-
-    document.querySelectorAll('.charm').forEach(img => {
-      const newSrc = (selectedMetal === 'SILVER' ? img.dataset.silver : img.dataset.gold);
-      if (newSrc) img.src = newSrc;
-    });
-
-    braceletItems.forEach(item => {
-      item.src = (selectedMetal === 'SILVER' ? item.silverSrc : item.goldSrc);
-      item.price = (selectedMetal === 'SILVER' ? item.silverPrice : item.goldPrice);
-      item.name = (selectedMetal === 'SILVER' ? 'S' : 'G') + item.baseName;
-    });
-
-    _resetBraceletCodeDisplay();
-    renderBracelet();
-    updateCharmCount();
-  }
-
-  function addCharm(charm) {
-    if (!selectedMetal) {
-      alert("Please select a metal first.");
-      return;
-    }
-
-    const baseName = charm.dataset.name;
-    const silverPrice = parseFloat(charm.dataset.price) || 0;
-    const goldPrice = parseFloat(charm.dataset.goldPrice) || silverPrice;
-    const silverSrc = charm.dataset.silver || charm.src;
-    const goldSrc = charm.dataset.gold || charm.src;
-
-    const src = (selectedMetal === 'GOLD' ? goldSrc : silverSrc);
-    const price = (selectedMetal === 'GOLD' ? goldPrice : silverPrice);
-    const codeName = (selectedMetal === 'GOLD' ? 'G' : 'S') + baseName;
-
-    braceletItems.push({
-      baseName: baseName,
-      name: codeName,
-      price: price,
-      src: src,
-      silverSrc: silverSrc,
-      goldSrc: goldSrc,
-      silverPrice: silverPrice,
-      goldPrice: goldPrice
-    });
-
-    renderBracelet();
-    updateCharmCount();
-    _resetBraceletCodeDisplay();
-  }
-
-  function removeCharm(index) {
-    braceletItems.splice(index, 1);
-    renderBracelet();
-    updateCharmCount();
-    _resetBraceletCodeDisplay();
-  }
-
-  function renderBracelet() {
-    bracelet.innerHTML = '';
-
-    if (braceletItems.length === 0) {
-      bracelet.innerHTML = '<div id="braceletPlaceholder">Your bracelet is empty</div>';
-    } else {
-      braceletItems.forEach((item, index) => {
-        const itemDiv = document.createElement('div');
-        itemDiv.classList.add('bracelet-item');
-
-        const img = document.createElement('img');
-        img.src = item.src;
-        img.alt = item.name;
-
-        const btn = document.createElement('button');
-        btn.innerText = '×';
-        btn.classList.add('remove-btn');
-        btn.onclick = () => removeCharm(index);
-
-        itemDiv.appendChild(img);
-        itemDiv.appendChild(btn);
-        bracelet.appendChild(itemDiv);
-      });
-    }
-  }
-
-  function updateCharmCount() {
-    charmCountDisplay.textContent = braceletItems.length;
-  }
-
-  function clearBracelet() {
-    braceletItems = [];
-    _resetBraceletCodeDisplay();
-    renderBracelet();
-    updateCharmCount();
-  }
-
-  function generateBraceletCode() {
-    if (!selectedMetal) {
-      codeDisplay.textContent = "❌ Please choose SILVER or GOLD first.";
-      copyMsg.textContent = "";
-      return;
-    }
-    if (braceletItems.length === 0) {
-      codeDisplay.textContent = "No charms selected.";
-      copyMsg.textContent = "";
-      return;
-    }
-    const code = braceletItems.map(item => item.name).join('-');
-    codeDisplay.textContent = code;
-    navigator.clipboard.writeText(code).then(() => {
-      copyMsg.textContent = "✅ Copied! DM it to us or paste it in your order google form.";
-    }).catch(() => {
-      copyMsg.textContent = "❌ Couldn’t copy. Please copy it manually.";
-    });
-  }
-
-  document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.charm').forEach(charm => {
-      charm.addEventListener('click', () => addCharm(charm));
-    });
-    renderBracelet();
-    updateCharmCount();
-  });
-</script>
 </body>
 </html>
-
-<!-- Category: Universities -->
-<div class="category-card">
-  <h2>UNIVERSITIES</h2>
-  <div class="charm-menu">
-    <img src="https://i.imgur.com/EdmiIEc.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="1"
-         data-silver="https://i.imgur.com/EdmiIEc.png"
-         data-gold="https://i.imgur.com/Cnw6wTZ.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/XEVMI3H.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="2"
-         data-silver="https://i.imgur.com/XEVMI3H.png"
-         data-gold="https://i.imgur.com/RRJX6aE.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/0Ug7IVA.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="3"
-         data-silver="https://i.imgur.com/0Ug7IVA.png"
-         data-gold="https://i.imgur.com/c5wBdA2.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/oCAfqH5.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="4"
-         data-silver="https://i.imgur.com/oCAfqH5.png"
-         data-gold="https://i.imgur.com/Ie121OC.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/0Bwl064.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="5"
-         data-silver="https://i.imgur.com/0Bwl064.png"
-         data-gold="https://i.imgur.com/2CNxc7a.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/Zc4lJAJ.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="6"
-         data-silver="https://i.imgur.com/Zc4lJAJ.png"
-         data-gold="https://i.imgur.com/MTzFS5o.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/R1yJU8U.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="7"
-         data-silver="https://i.imgur.com/R1yJU8U.png"
-         data-gold="https://i.imgur.com/0TTilxo.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/AI8mFnj.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="8"
-         data-silver="https://i.imgur.com/AI8mFnj.png"
-         data-gold="https://i.imgur.com/AjTyi58.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/eiDLpUv.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="9"
-         data-silver="https://i.imgur.com/eiDLpUv.png[/img"
-         data-gold="https://i.imgur.com/yJ2rXTR.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/dPUvyuH.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="10"
-         data-silver="https://i.imgur.com/dPUvyuH.png[/img"
-         data-gold="https://i.imgur.com/Z4HU0iA.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/eQaWcg6.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="11"
-         data-silver="https://i.imgur.com/eQaWcg6.png"
-         data-gold="https://i.imgur.com/1NfeenE.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/hRKb6lB.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="12"
-         data-silver="https://i.imgur.com/hRKb6lB.png"
-         data-gold="https://i.imgur.com/Zg4IP2y.png"
-         loading="lazy">
-
-  </div>
-</div>
-
-
-    
-  <!-- Category: Brands -->
-<div class="category-card">
-  <h2>SANRIO</h2>
-  <div class="charm-menu">
-    <img src="https://i.imgur.com/REXuBGJ.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="13"
-         data-silver="https://i.imgur.com/REXuBGJ.png"
-         data-gold="https://i.imgur.com/KdW4o7R.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/8qnq4hX.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="14"
-         data-silver="https://i.imgur.com/8qnq4hX.png"
-         data-gold="https://i.imgur.com/UOfjzLn.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/V08rgH7.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="15"
-         data-silver="https://i.imgur.com/V08rgH7.png"
-         data-gold="https://i.imgur.com/VLxNixp.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/xHjPYK4.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="16"
-         data-silver="https://i.imgur.com/xHjPYK4.png"
-         data-gold="https://i.imgur.com/IiMbBo0.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/SSg1jXw.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="17"
-         data-silver="https://i.imgur.com/SSg1jXw.png"
-         data-gold="https://i.imgur.com/u0kC6nd.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/UxZ7QZk.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="18"
-         data-silver="https://i.imgur.com/UxZ7QZk.png"
-         data-gold="https://i.imgur.com/Zu8OGeE.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/xs5tdQ6.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="19"
-         data-silver="https://i.imgur.com/xs5tdQ6.png"
-         data-gold="https://i.imgur.com/jQnucUJ.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/fic5Mfa.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="20"
-         data-silver="https://i.imgur.com/fic5Mfa.png"
-         data-gold="https://i.imgur.com/Jl9djYa.png"
-         loading="lazy">
-    </div>
-</div>
-
-<!-- Category: Trendy -->
-<div class="category-card">
-  <h2>SUPERHEROES</h2>
-  <div class="charm-menu">
-    <img src="https://i.imgur.com/iSiRcph.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="21"
-         data-silver="https://i.imgur.com/iSiRcph.png"
-         data-gold="https://i.imgur.com/cu3OPsT.png"
-         data-silver-name="S100" data-gold-name="G100" loading="lazy">
-    
-    <img src="https://i.imgur.com/fbMl6fu.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="22"
-         data-silver="https://i.imgur.com/fbMl6fu.png"
-         data-gold="https://i.imgur.com/GQFtKkw.png"
-         data-silver-name="S100" data-gold-name="G100" loading="lazy">
-
-    <img src="https://i.imgur.com/1wdNHQx.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="23"
-         data-silver="https://i.imgur.com/1wdNHQx.png"
-         data-gold="https://i.imgur.com/5uJq4lB.png"
-         data-silver-name="S73" data-gold-name="G73" loading="lazy">
-
-    <img src="https://i.imgur.com/iW9EIKY.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="24"
-         data-silver="https://i.imgur.com/iW9EIKY.png"
-         data-gold="https://i.imgur.com/iqAQc1U.png"
-         data-silver-name="S74" data-gold-name="G74" loading="lazy">
-
-    <img src="https://i.imgur.com/RKQtQni.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="25"
-         data-silver="https://i.imgur.com/RKQtQni.png"
-         data-gold="https://i.imgur.com/KC2i5xb.png"
-         data-silver-name="S75" data-gold-name="G75" loading="lazy">
-
-    <img src="https://i.imgur.com/l9q9Sx7.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="26"
-         data-silver="https://i.imgur.com/l9q9Sx7.png"
-         data-gold="https://i.imgur.com/DtZMav9.png"
-         data-silver-name="S77" data-gold-name="G77" loading="lazy">
-
-    <img src="https://i.imgur.com/YKVDcmA.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="27"
-         data-silver="https://i.imgur.com/YKVDcmA.png"
-         data-gold="https://i.imgur.com/mx1kMdB.png"
-         data-silver-name="S78" data-gold-name="G78" loading="lazy">
-
-    <img src="https://i.imgur.com/f36maZn.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="28"
-         data-silver="https://i.imgur.com/f36maZn.png"
-         data-gold="https://i.imgur.com/cgjCjPj.png"
-         data-silver-name="S79" data-gold-name="G79" loading="lazy">
-
-    <img src="https://i.imgur.com/nmp9ODp.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="29"
-         data-silver="https://i.imgur.com/nmp9ODp.png"
-         data-gold="https://i.imgur.com/6gOmqAu.png"
-         data-silver-name="S80" data-gold-name="G80" loading="lazy">
-    
-    <img src="https://i.imgur.com/JexouyN.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="30"
-         data-silver="https://i.imgur.com/JexouyN.png"
-         data-gold="https://i.imgur.com/XOuEsO5.png"
-         data-silver-name="S80" data-gold-name="G80" loading="lazy">
-    
-    </div>
-</div>
-    
-  <!-- Category: Universities -->
-<div class="category-card">
-  <h2>CARS</h2>
-  <div class="charm-menu">
-    <img src="https://i.imgur.com/sQv6J0Q.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="31"
-         data-silver="https://i.imgur.com/sQv6J0Q.png"
-         data-gold="https://i.imgur.com/9CNsDcv.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/Fm0wn9q.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="32"
-         data-silver="https://i.imgur.com/Fm0wn9q.png"
-         data-gold="https://i.imgur.com/eGylwc0.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/nVssBBS.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="33"
-         data-silver="https://i.imgur.com/nVssBBS.png"
-         data-gold="https://i.imgur.com/yR6EcqZ.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/vpxrX6t.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="34"
-         data-silver="https://i.imgur.com/vpxrX6t.png"
-         data-gold="https://i.imgur.com/7cda4Zq.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/o77Fzfg.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="35"
-         data-silver="https://i.imgur.com/o77Fzfg.png"
-         data-gold="https://i.imgur.com/hLA9t6s.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/5XA7726.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="36"
-         data-silver="https://i.imgur.com/5XA7726.png"
-         data-gold="https://i.imgur.com/pYZses3.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/agCwBWi.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="37"
-         data-silver="https://i.imgur.com/agCwBWi.png"
-         data-gold="https://i.imgur.com/sbnYx8f.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/S1HMxSh.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="38"
-         data-silver="https://i.imgur.com/S1HMxSh.png"
-         data-gold="https://i.imgur.com/4ur2vp5.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/cgPcEJx.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="39"
-         data-silver="https://i.imgur.com/cgPcEJx.png[/img"
-         data-gold="https://i.imgur.com/w9ABYf1.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/PTDypl6.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="40"
-         data-silver="https://i.imgur.com/PTDypl6.png[/img"
-         data-gold="https://i.imgur.com/bPvJzyH.png"
-         loading="lazy">
-  </div>
-</div>
- <!-- Category: Universities -->
-<div class="category-card">
-  <h2>GALS</h2>
-  <div class="charm-menu">
-    <img src="https://i.imgur.com/EvbWfOU.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="41"
-         data-silver="https://i.imgur.com/EvbWfOU.png"
-         data-gold="https://i.imgur.com/zUbrrkI.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/eXoZbQE.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="42"
-         data-silver="https://i.imgur.com/eXoZbQE.png"
-         data-gold="https://i.imgur.com/RdYorAl.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/TSqJJn6.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="43"
-         data-silver="https://i.imgur.com/TSqJJn6.png[/img"
-         data-gold="https://i.imgur.com/1THl7F2.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/RWQHQWi.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="44"
-         data-silver="https://i.imgur.com/RWQHQWi.png[/img"
-         data-gold="https://i.imgur.com/20rNTN8.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/EAZF8ie.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="45"
-         data-silver="https://i.imgur.com/EAZF8ie.png[/img"
-         data-gold="https://i.imgur.com/4RAnYEZ.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/NL7ZAzs.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="46"
-         data-silver="https://i.imgur.com/NL7ZAzs.png[/img"
-         data-gold="https://i.imgur.com/LNnKOaW.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/KrcAgT7.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="47"
-         data-silver="https://i.imgur.com/KrcAgT7.png"
-         data-gold="https://i.imgur.com/t9HkAKi.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/isQbC4e.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="48"
-         data-silver="https://i.imgur.com/isQbC4e.png[/img"
-         data-gold="https://i.imgur.com/WI70o1E.png[/img"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/BNYkWJI.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="49"
-         data-silver="https://i.imgur.com/BNYkWJI.png[/img"
-         data-gold="https://i.imgur.com/NXoR2pt.png[/img"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/7g9attC.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="50"
-         data-silver="https://i.imgur.com/7g9attC.png[/img"
-         data-gold="https://i.imgur.com/3BZF6i2.png"
-         loading="lazy">
-    
-  </div>
-</div><!-- Category: Universities -->
-<div class="category-card">
-  <h2>STEM RELATED</h2>
-  <div class="charm-menu">
-    <img src="https://i.imgur.com/uMP9LUd.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="51"
-         data-silver="https://i.imgur.com/uMP9LUd.png"
-         data-gold="https://i.imgur.com/e2Gz3KQ.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/nbN3hq1.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="52"
-         data-silver="https://i.imgur.com/nbN3hq1.png"
-         data-gold="https://i.imgur.com/hh4s2oO.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/SymybLM.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="53"
-         data-silver="https://i.imgur.com/SymybLM.png[/img"
-         data-gold="https://i.imgur.com/firHZcr.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/kXDCRpj.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="54"
-         data-silver="https://i.imgur.com/kXDCRpj.png[/img"
-         data-gold="https://i.imgur.com/wsoDbo3.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/MBwEqJa.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="55"
-         data-silver="https://i.imgur.com/MBwEqJa.png[/img"
-         data-gold="https://i.imgur.com/2zNAe7A.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/vV4rFY9.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="56"
-         data-silver="https://i.imgur.com/vV4rFY9.png[/img"
-         data-gold="https://i.imgur.com/7z9SrRJ.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/3nCPqP7.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="57"
-         data-silver="https://i.imgur.com/3nCPqP7.png"
-         data-gold="https://i.imgur.com/kPHThEI.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/FJ0n0ac.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="58"
-         data-silver="https://i.imgur.com/FJ0n0ac.png[/img"
-         data-gold="https://i.imgur.com/07RPA9a.png[/img"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/Iaw6AW2.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="59"
-         data-silver="https://i.imgur.com/Iaw6AW2.png[/img"
-         data-gold="https://i.imgur.com/6fkDjzG.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/9zPJI4M.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="60"
-         data-silver="https://i.imgur.com/9zPJI4M.png[/img"
-         data-gold="https://i.imgur.com/hdas3sH.png"
-         loading="lazy">
-    
-    <img src="https://i.imgur.com/TnBk75H.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="61"
-         data-silver="https://i.imgur.com/TnBk75H.png[/img"
-         data-gold="https://i.imgur.com/wSEflVo.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/XRCU7VF.png"
-         class="charm" data-price="20" data-gold-price="35" data-name="62"
-         data-silver="https://i.imgur.com/XRCU7VF.png"
-         data-gold="https://i.imgur.com/U20mcPp.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/H8Vw5uo.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="63"
-         data-silver="https://i.imgur.com/H8Vw5uo.png[/img"
-         data-gold="https://i.imgur.com/jsGX9Aq.png[/img"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/vcTIVXR.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="64"
-         data-silver="https://i.imgur.com/vcTIVXR.png[/img"
-         data-gold="https://i.imgur.com/mCYSyWr.png"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/nXVYZ1X.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="65"
-         data-silver="https://i.imgur.com/nXVYZ1X.png[/img"
-         data-gold="https://i.imgur.com/d9SwOh3.png"
-         loading="lazy">
-    
-  </div>
-</div><!-- Category: Universities -->
-<div class="category-card">
-  <h2>TRENDY</h2>
-  <div class="charm-menu">
-    <img src="https://i.imgur.com/9qaCLh4.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="66"
-         data-silver="https://i.imgur.com/9qaCLh4.png[/img"
-         data-gold="https://i.imgur.com/VL9loJ6.png[/img"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/uJDQAyd.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="67"
-         data-silver="https://i.imgur.com/uJDQAyd.png[/img"
-         data-gold="https://i.imgur.com/WqEEPaB.png[/img"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/ZVZ7iZS.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="68"
-         data-silver="https://i.imgur.com/ZVZ7iZS.png[/img"
-         data-gold="https://i.imgur.com/TK6T5mT.png[/img"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/4w5jIM6.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="69"
-         data-silver="https://i.imgur.com/4w5jIM6.png[/img"
-         data-gold="https://i.imgur.com/O0z8Ztn.png[/img"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/u7fsjQy.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="70"
-         data-silver="https://i.imgur.com/u7fsjQy.png[/img"
-         data-gold="https://i.imgur.com/queuKqT.png[/img"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/SNmBHwa.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="71"
-         data-silver="https://i.imgur.com/SNmBHwa.png[/img"
-         data-gold="https://i.imgur.com/rvYgxEc.png[/img"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/QBa2inm.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="72"
-         data-silver="https://i.imgur.com/QBa2inm.png[/img"
-         data-gold="https://i.imgur.com/BGR3ULr.png[/img"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/sTSocbt.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="73"
-         data-silver="https://i.imgur.com/sTSocbt.png[/img"
-         data-gold="https://i.imgur.com/x87l0tX.png[/img"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/ZlLMm6b.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="74"
-         data-silver="https://i.imgur.com/ZlLMm6b.png[/img"
-         data-gold="https://i.imgur.com/GW08N39.png[/imgp"
-         loading="lazy">
-
-     <img src="https://i.imgur.com/EIgHX8x.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="75"
-         data-silver="https://i.imgur.com/EIgHX8x.png[/img"
-         data-gold="https://i.imgur.com/6l2g9JJ.png[/img"
-         loading="lazy">
-    
-    <img src="https://i.imgur.com/a0PffW9.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="76"
-         data-silver="https://i.imgur.com/a0PffW9.png[/img"
-         data-gold="https://i.imgur.com/V7Z7dtW.png[/img"
-         loading="lazy">
-         
-    <img src="https://i.imgur.com/pNA0LUS.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="77"
-         data-silver="https://i.imgur.com/pNA0LUS.png[/img"
-         data-gold="https://i.imgur.com/Aa9uO3t.png[/img"
-         loading="lazy">
-         
-
-    <img src="https://i.imgur.com/KQEJWft.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="78"
-         data-silver="https://i.imgur.com/KQEJWft.png[/img"
-         data-gold="https://i.imgur.com/q9D9sRG.png[/img"
-         loading="lazy">
-         
-
-    <img src="https://i.imgur.com/E2Qurfm.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="79"
-         data-silver="https://i.imgur.com/E2Qurfm.png[/img"
-         data-gold="https://i.imgur.com/WFAzYBX.png[/img"
-         loading="lazy">   
-    
-     <img src="https://i.imgur.com/wv78TPi.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="80"
-         data-silver="https://i.imgur.com/wv78TPi.png[/img"
-         data-gold="https://i.imgur.com/i6HtuXl.png[/img"
-         loading="lazy">
-    
-         
-  </div>
-</div>
-
-<!-- Category: Universities -->
-<div class="category-card">
-  <h2>FLAGS</h2>
-  <div class="charm-menu">
-    <img src="https://i.imgur.com/BaTSl4L.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="81"
-         data-silver="https://i.imgur.com/BaTSl4L.png[/img"
-         data-gold="https://i.imgur.com/5SrQBTr.png[/img"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/xjisKIz.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="82"
-         data-silver="https://i.imgur.com/xjisKIz.png[/img"
-         data-gold="https://i.imgur.com/67J7ofA.png[/img"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/j5Xp6CW.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="83"
-         data-silver="https://i.imgur.com/j5Xp6CW.png[/img"
-         data-gold="https://i.imgur.com/Z04Gi8g.png[/img"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/YRT9XJ9.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="84"
-         data-silver="https://i.imgur.com/YRT9XJ9.png[/img"
-         data-gold="https://i.imgur.com/QemFsmE.png[/img"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/M3YaZAs.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="85"
-         data-silver="https://i.imgur.com/M3YaZAs.png[/img"
-         data-gold="https://i.imgur.com/Msu3g2W.png[/img"
-         loading="lazy">
-   </div>
-</div>
-    
-<div class="category-card">
-  <h2>LETTERS</h2>
-  <div class="charm-menu">
-    <img src="https://i.imgur.com/GN1rbBJ.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="86"
-         data-silver="https://i.imgur.com/GN1rbBJ.png[/img"
-         data-gold="https://i.imgur.com/QVcEArN.png[/img"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/Aggx32a.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="87"
-         data-silver="https://i.imgur.com/Aggx32a.png[/img"
-         data-gold="https://i.imgur.com/YlsVPZl.png[/img"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/MleZgme.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="88"
-         data-silver="https://i.imgur.com/MleZgme.png[/img"
-         data-gold="https://i.imgur.com/NfwrrwN.png[/img"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/IoVccBb.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="89"
-         data-silver="https://i.imgur.com/IoVccBb.png[/img"
-         data-gold="https://i.imgur.com/IwR5jCY.png[/img"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/rHwP8b6.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="90"
-         data-silver="https://i.imgur.com/rHwP8b6.png[/img"
-         data-gold="https://i.imgur.com/jr673qF.png[/img"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/8tL549V.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="91"
-         data-silver="https://i.imgur.com/8tL549V.png[/img"
-         data-gold="https://i.imgur.com/f7V2yzB.png[/img"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/Uc3lb8d.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="92"
-         data-silver="https://i.imgur.com/Uc3lb8d.png[/img"
-         data-gold="https://i.imgur.com/GQnzdaY.png[/img"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/s33AjMm.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="93"
-         data-silver="https://i.imgur.com/s33AjMm.png[/img"
-         data-gold="https://i.imgur.com/zDgosG2.png[/img"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/xUIQKWP.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="94"
-         data-silver="https://i.imgur.com/xUIQKWP.png[/img"
-         data-gold="https://i.imgur.com/NCPXrUY.png[/imgp"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/Z9pekkO.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="95"
-         data-silver="https://i.imgur.com/Z9pekkO.png[/img"
-         data-gold="https://i.imgur.com/4IKW8cD.png[/img"
-         loading="lazy">
-         
-
-    <img src="https://i.imgur.com/coaGz6T.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="96"
-         data-silver="https://i.imgur.com/coaGz6T.png[/img"
-         data-gold="https://i.imgur.com/4iAjqbJ.png[/img"
-         loading="lazy">
-         
-
-    <img src="https://i.imgur.com/NfAQHoo.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="97"
-         data-silver="https://i.imgur.com/NfAQHoo.png[/img"
-         data-gold="https://i.imgur.com/fvjgLac.png[/img"
-         loading="lazy">
-         
-
-    <img src="https://i.imgur.com/Qi2N9dR.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="98"
-         data-silver="https://i.imgur.com/Qi2N9dR.png[/img"
-         data-gold="https://i.imgur.com/v8491W2.png[/img"
-         loading="lazy">
-         
-
-    <img src="https://i.imgur.com/iRYrSa7.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="99"
-         data-silver="https://i.imgur.com/iRYrSa7.png[/img"
-         data-gold="https://i.imgur.com/WnDqy1K.png[/img"
-         loading="lazy">
-
-     <img src="https://i.imgur.com/oXwRbqM.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="100"
-         data-silver="https://i.imgur.com/oXwRbqM.png[/img"
-         data-gold="https://i.imgur.com/RIdEk2E.png[/img"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/tXfzKr1.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="101"
-         data-silver="https://i.imgur.com/tXfzKr1.png[/img"
-         data-gold="https://i.imgur.com/7FICRLm.png[/img"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/O1yTUXV.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="102"
-         data-silver="https://i.imgur.com/O1yTUXV.png[/img"
-         data-gold="https://i.imgur.com/iuQFbPO.png[/img"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/6sxV9nG.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="103"
-         data-silver="https://i.imgur.com/6sxV9nG.png[/img"
-         data-gold="https://i.imgur.com/FJWGxiO.png[/img"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/EzZMTta.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="104"
-         data-silver="https://i.imgur.com/EzZMTta.png[/img"
-         data-gold="https://i.imgur.com/jvswJG5.png[/imgp"
-         loading="lazy">
-
-    <img src="https://i.imgur.com/cqia1bl.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="105"
-         data-silver="https://i.imgur.com/cqia1bl.png[/img"
-         data-gold="https://i.imgur.com/yjK90Y7.png[/img"
-         loading="lazy">
-         
-
-    <img src="https://i.imgur.com/YBwICt9.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="106"
-         data-silver="https://i.imgur.com/YBwICt9.png[/img"
-         data-gold="https://i.imgur.com/BjWpjzt.png[/img"
-         loading="lazy">
-         
-
-    <img src="https://i.imgur.com/uklFJsc.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="107"
-         data-silver="https://i.imgur.com/uklFJsc.png[/img"
-         data-gold="https://i.imgur.com/u6S7XvT.png[/img"
-         loading="lazy">
-         
-
-    <img src="https://i.imgur.com/C2BNPsM.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="108"
-         data-silver="https://i.imgur.com/C2BNPsM.png[/img"
-         data-gold="https://i.imgur.com/2UMrT0G.png[/img"
-         loading="lazy">
-         
-
-    <img src="https://i.imgur.com/TTaU8ik.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="109"
-         data-silver="https://i.imgur.com/TTaU8ik.png[/img"
-         data-gold="https://i.imgur.com/oq8F2RE.png[/img"
-         loading="lazy">
-     
-         
-
-    <img src="https://i.imgur.com/FuS7fzN.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="110"
-         data-silver="https://i.imgur.com/FuS7fzN.png[/img"
-         data-gold="https://i.imgur.com/9pSMUi2.png[/img"
-         loading="lazy">
-         
-
-    <img src="https://i.imgur.com/2f12Ehm.png[/img"
-         class="charm" data-price="20" data-gold-price="35" data-name="111"
-         data-silver="https://i.imgur.com/2f12Ehm.png[/img"
-         data-gold="https://i.imgur.com/OiUykiX.png[/img"
-         loading="lazy">
- 
-
-
-  </div>
-</div>
-
-  <script>
-    const bracelet = document.getElementById('bracelet');
-    const charmCountDisplay = document.getElementById('charmCount');
-    const codeDisplay = document.getElementById('braceletCode');
-    const copyMsg = document.getElementById('copyMsg');
-    let selectedMetal = null;
-    function selectMetal(metal) {
-      selectedMetal = metal;
-      document.getElementById("silverBtn").classList.remove("active");
-      document.getElementById("goldBtn").classList.remove("active");
-      if (metal === "SILVER") {
-        document.getElementById("silverBtn").classList.add("active");
-      } else {
-        document.getElementById("goldBtn").classList.add("active");
-      }
-      // Swap charm images
-      document.querySelectorAll(".charm").forEach(charm => {
-        if (metal === "SILVER") {
-          charm.src = charm.dataset.silver;
-        } else {
-          const goldSrc = charm.dataset.gold;
-          if (goldSrc) charm.src = goldSrc;
-        }
-      });
-    }
-
-    function addCharm(el) {
-        if (!selectedMetal) {
-        codeDisplay.textContent = "❌ Please choose SILVER or GOLD first.";
-        copyMsg.textContent = "";
-        return;
-      }
-      const charms = bracelet.querySelectorAll('.bracelet-item');
-      if (charms.length === 0) {
-        codeDisplay.textContent = "No charms selected.";
-        copyMsg.textContent = "";
-        return;
-      }
-      let prefix = (selectedMetal === "SILVER") ? "s" : "g";
-      let code = Array.from(charms).map(c => prefix + c.dataset.name).join(' ');
-      codeDisplay.textContent = code;
-      navigator.clipboard.writeText(code).then(() => {
-        copyMsg.textContent = "✅ Copied! DM it to us or paste it in your order google form.";
-      }).catch(() => {
-        copyMsg.textContent = "❌ Couldn’t copy. Please copy it manually.";
-      });
-    }
-    document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('.charm').forEach(charm => {
-        charm.addEventListener('click', () => addCharm(charm));
-      });
-      updateCharmCount();
-    });
-  </script>
-</body>
-</html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
