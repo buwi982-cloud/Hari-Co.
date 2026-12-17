@@ -44,12 +44,7 @@
 .wa-card{min-width:0}
 .wa-photo{height:260px;position:relative;overflow:hidden;border-radius:17px;background:linear-gradient(135deg,#33234b,#8971b4 55%,#e8b5cb);border:1px solid rgba(255,255,255,.13)}
 .wa-photo:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 20%,rgba(255,220,230,.45),transparent 45%),linear-gradient(140deg,transparent 50%,rgba(7,7,13,.28))}
-.wa-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
-.wa-photo.has-image img{display:block}
-.wa-placeholder{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.82);font-size:2.6rem}
-.wa-photo.has-image .wa-placeholder{display:none}
-.wa-upload{position:absolute;left:12px;bottom:12px;z-index:2;border:1px solid rgba(255,255,255,.4);background:rgba(8,8,14,.72);color:#fff;padding:8px 12px;border-radius:99px;font:600 .72rem system-ui;cursor:pointer;backdrop-filter:blur(8px)}
-.wa-upload input{display:none}
+.wa-card-link{display:block;color:inherit;text-decoration:none;cursor:pointer}.wa-card-link:hover .wa-photo{filter:brightness(1.08)}.wa-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .wa-card-title{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding-top:12px}
 .wa-card-title strong{font-size:1.05rem;line-height:1.3;letter-spacing:-.02em}
 .wa-card-title span{font-size:.78rem;color:var(--muted);white-space:nowrap}
@@ -58,512 +53,283 @@
 @media(max-width:700px){.wa-grid{grid-template-columns:1fr}.wa-photo{height:250px}.wa-section{margin:20px 14px;padding:22px}.works-intro{padding:18px}.wa-heading{align-items:flex-start;flex-direction:column}}
 </style></head><body><header class="topbar" id="top">
 <a class="brand" href="index.html"><span class="dot"></span> Engineering E-Portfolio</a>
-<nav class="nav"><a href="index.html">Home</a><a href="about.html">About</a><a href="works.html">All WAs</a></nav></header>
+<nav class="nav"><a href="index.html">
+Home</a><a href="about.html">About</a></nav></header>
 <main>
 <section class="works-intro"><div class="kicker">Coursework / Portfolio</div>
 <h1>My <span class="script" style="display:inline;color:var(--green)">Work Areas</span></h1>
-<p>Explore each work area below. Every WA contains exactly four picture cards, with a title and year underneath each image.</p>
+<p>Explore each work area below. Each picture links directly to its corresponding project file. Select any card to open the full document.</p>
 <nav class="wa-jump" aria-label="Jump to work area"><a href="#wa1">WA1</a><a href="#wa2">WA2</a><a href="#wa3">WA3</a><a href="#wa4">WA4</a><a href="#wa5">WA5</a><a href="#wa6">WA6</a><a href="#wa7">WA7</a><a href="#wa8">WA8</a><a href="#wa9">WA9</a><a href="#wa10">WA10</a><a href="#wa11">WA11</a></nav></section>
 
     <section class="wa-section" id="wa1">
       <div class="wa-heading">
-        <div><div class="wa-top">Work Area 01</div><h2>WA1 — Engineering Knowledge</h2><p>Foundational concepts, calculations, and course outputs.</p></div>
+        <div><div class="wa-top">Work Area 01</div><h2>WA1 — Engineering Knowledge</h2><p>Applying mathematical, scientific, and engineering principles to understand and solve engineering problems.</p></div>
         <a class="back" href="#top">↑ Back to top</a>
       </div>
       <div class="wa-grid">
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa1-img1">
-            <img alt="Gravimetry">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa1-img1"></label>
+        <a class="wa-card wa-card-link" href="https://drive.google.com/file/d/1D-oDA5Y8nEhTLlD3wPDcNoAkX0-576HJ/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Open project file for WA1-IMG1">
+          <div class="wa-photo">
+            <img src="https://lh3.googleusercontent.com/sgi-eph/AG6TpeT8wttqA05osXnOsG8AnE8h-k3UFKlzxNLjiQp94He97jV4DfYVu_2qs_muCgvE6sbbjPeb_GS8mVs4BfZAN9mxVRhnP1vXWfQyz35sJpP23ZF3bi7VloAsO7bP-VOGAtJmwPOBm851dIchT7Y6dzGfEQek6tV4Kg=s1157" alt="Gravimetry" loading="lazy">
           </div>
-          <div class="wa-card-title"><strong>Gravimetry</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa1-img2">
-            <img alt="Potentiometric Titration Calculations">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa1-img2"></label>
+          <div class="wa-card-title"><strong>Lab Exercise 1</strong><span>ChemE 101</span></div>
+          <div class="wa-card-desc">Applies dimensional analysis to verify units, convert measurements, and ensure consistency in engineering calculations.</div>
+        </a>
+        <a class="wa-card wa-card-link" href="https://drive.google.com/file/d/1c3gMY9Mzhn7WJMG-Ge7_399toQOSz2J4/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Open project file for WA1-IMG2">
+          <div class="wa-photo">
+            <img src="https://lh3.googleusercontent.com/sgi-eph/AG6TpeQEKAL24PqY4Hr-zxU5WJmnVpor2Pu0da-6y4JkPRHmmce9UkKwC0Vr-fx6VyYgbU6toxSi21b-rRnlj893PVMkl_x7keoVzuaDjJ-0o5WJPBRgPbm5lkJzSEBuk3Yi53PK6Q5oybSAcTQcWkmIj-rtG99lRGR8Kw=s1157" alt="Angular Momentum Calculations" loading="lazy">
           </div>
-          <div class="wa-card-title"><strong>Potentiometric Titration Calculations</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa1-img3">
-            <img alt="Carboxylic Acids and Acid Derivatives">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa1-img3"></label>
+          <div class="wa-card-title"><strong>Lab Exercise 2</strong><span>ChemE 101</span></div>
+          <div class="wa-card-desc">	Demonstrates the use of conversion factors to express quantities in different units accurately.</div>
+        </a>
+        <a class="wa-card wa-card-link" href="https://drive.google.com/file/d/1-rFz-uS45JYOo1VAj2CGJMwJNN8qouHf/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Open project file for WA1-IMG3">
+          <div class="wa-photo">
+            <img src="https://lh3.googleusercontent.com/sgi-eph/AG6TpeRrrCsg0GR4VNo6kUZqNtvf1nn86Jz7hbTnq_AOXRQ_96uDNoAIDUwA-S34xZ1ewdSUhJANN6KWp40hQ_3PhSuRZrcsfxSeU5_tlTZ3jZF2Kcrim6BGqrPCpJyCxU6Iks0zgWVnTsI-Yugr_820_Z8W-ge6abfqvw=s1157" alt="Carboxylic Acids and Acid Derivatives" loading="lazy">
           </div>
-          <div class="wa-card-title"><strong>Carboxylic Acids and Acid Derivatives</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa1-img4">
-            <img alt="Alcohols, Ethers and Phenols">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa1-img4"></label>
+          <div class="wa-card-title"><strong>Lab Exercise 4</strong><span>ChemE 101</span></div>
+          <div class="wa-card-desc">Applies material balance principles to analyze mass flows in different chemical engineering processes.</div>
+        </a>
+        <a class="wa-card wa-card-link" href="https://drive.google.com/file/d/1VBxNuj99v1Bj81ibyh6Q8scn9SyW1m9N/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Open project file for WA1-IMG4">
+          <div class="wa-photo">
+            <img src="https://lh3.googleusercontent.com/sgi-eph/AG6TpeQqxdA_7xruvwKi1InPuJvst3S72WUM8g099INi4rP4gqQx0nkOHhhcurMrPYI2_H8TdBcsYkJANMPK13wiqy0jgwFogfB48p1uwoLm-1eM1ziG6qZpeHggfdVOOo6kkuhMx4WIiX9IIcj8gP7zJXNVlIg8jxpSiw=s1157" alt="Alcohols, Ethers and Phenols" loading="lazy">
           </div>
-          <div class="wa-card-title"><strong>Alcohols, Ethers and Phenols</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article></div>
+          <div class="wa-card-title"><strong>Lab Exercise 05</strong><span>ChemE101</span></div>
+          <div class="wa-card-desc">Uses material balance concepts to determine component and total mass flows in separation processes.</div>
+        </a></div>
     </section>
     <section class="wa-section" id="wa2">
       <div class="wa-heading">
-        <div><div class="wa-top">Work Area 02</div><h2>WA2 — Problem Analysis</h2><p>Projects and problem-solving work supported by visual evidence.</p></div>
+        <div><div class="wa-top">Work Area 02</div><h2>WA2 — Problem Analysis</h2><p>Identifying, analyzing, and interpreting complex problems through logical reasoning and systematic approaches.</p></div>
         <a class="back" href="#top">↑ Back to top</a>
       </div>
       <div class="wa-grid">
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa2-img1">
-            <img alt="Design Project">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa2-img1"></label>
+        <a class="wa-card wa-card-link" href="https://drive.google.com/file/d/1yI9okqkwvGu6U_Mnlyef6vqbk6rDejbI/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Open project file for WA2-IMG1">
+          <div class="wa-photo">
+            <img src="https://lh3.googleusercontent.com/sgi-eph/AG6TpeRoXjOY8bJzf1asQoeSur9tCxsDd7CfZ-fd2kdXd2USorOiLi5WWol6Uv-BHgN8aU1Eid9BYPsYAnRPpGN9aRVoEs271VqPjhMbHEWVG1WexknhLkd6-M18oxSm0ET1hxnY5T5KNwP8MrBbce2LmrnXf-9mm-efhQs=s1157" alt="Design Project" loading="lazy">
           </div>
-          <div class="wa-card-title"><strong>Design Project</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa2-img2">
-            <img alt="Machine Problem Report">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa2-img2"></label>
+          <div class="wa-card-title"><strong>Lab Exercise 3</strong><span>ChemE 101</span></div>
+          <div class="wa-card-desc">Demonstrates my understanding of fundamental process variables and their role in describing and analyzing chemical engineering processes.</div>
+        </a>
+        <a class="wa-card wa-card-link" href="https://drive.google.com/file/d/1CnXTEJxFxVSbgqxJ4r1HAyPFZZ_cViqn/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Open project file for WA2-IMG2">
+          <div class="wa-photo">
+            <img src="https://lh3.googleusercontent.com/sgi-eph/AG6TpeQZojBzRa9NB7iBjl8EmpUMX6evXDtGB7-7MDdfrOUL_Td9SFR_EJ5L4oBnccpNatLb0XNRSn5zYJ0bWJmGIVNJRHtYrgy_GesclScrMr7NQP7uWcU9EgDY0xV8UAS23uu2lq9zvRtj3OtYW2ZTPK_r5_FVQQf5KA=s1157" alt="Machine Problem Report" loading="lazy">
           </div>
-          <div class="wa-card-title"><strong>Machine Problem Report</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa2-img3">
-            <img alt="Artifact 03">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa2-img3"></label>
+          <div class="wa-card-title"><strong>Lab Exercise 06</strong><span>ChemE 101</span></div>
+          <div class="wa-card-desc">Analyzes interconnected process units by applying material balance equations to determine unknown stream quantities.</div>
+        </a>
+        <a class="wa-card wa-card-link" href="https://drive.google.com/file/d/1OsALr0UoMbAZcwmM-8WdThMPttHJljCz/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Open project file for WA2-IMG3">
+          <div class="wa-photo">
+            <img src="https://lh3.googleusercontent.com/sgi-eph/AG6TpeR0MO4wKVx-wWGsezOQWLmZRIaFc4zyxCyEEGbhQuexRSO6FoKyCUNLUhQJFfNXlTB3j8mGqVJyzdOGYFcgsUsVOYZ92LlCfo039EdsUjrk0uXQED9sDmhC7iWaF6HNZbu_GPLO-k_i1O_M4D9qsyg2QLIqeWTsig=s1157" alt="Artifact 03" loading="lazy">
           </div>
-          <div class="wa-card-title"><strong>Artifact 03</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa2-img4">
-            <img alt="Artifact 04">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa2-img4"></label>
+          <div class="wa-card-title"><strong>Lab Exercise 7</strong><span>ChemE 101</span></div>
+          <div class="wa-card-desc">Examines complex process flows involving recycle, bypass, purge, and make-up streams through material balance calculations.</div>
+        </a>
+        <a class="wa-card wa-card-link" href="https://drive.google.com/file/d/1kThR6VtA24_hUv0wsou2i4LxTj11wJaZ/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Open project file for WA2-IMG4">
+          <div class="wa-photo">
+            <img src="https://lh3.googleusercontent.com/sgi-eph/AG6TpeTtwI-2cru7enlrpC8Gg2EbpYDIoYiw2GHBLzpEpVkjxYvdbP5bgOLglglUqR0rQg22uNCAvNhB2DHXykpP01_hzAsgMU1iAFjZNkg_CjcIBfm8YeJuhuoyJDFzQGcIKQdhU6zliicelRZyUf39ZGEuxjW2UodEJg=s1157" alt="Artifact 04" loading="lazy">
           </div>
-          <div class="wa-card-title"><strong>Artifact 04</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article></div>
+          <div class="wa-card-title"><strong>Lab Exercise 8</strong><span>ChemE 101</span></div>
+          <div class="wa-card-desc">Applies stoichiometric relationships and material balance principles to processes involving chemical reactions.</div>
+        </a></div>
     </section>
     <section class="wa-section" id="wa3">
       <div class="wa-heading">
-        <div><div class="wa-top">Work Area 03</div><h2>WA3 — Work Area 03</h2><p>Add a short description of this work area.</p></div>
+        <div><div class="wa-top">Work Area 03</div><h2>WA3 — Design and Development of Solutions</h2><p>Developing practical engineering solutions while considering relevant requirements, limitations, and constraints.</p></div>
         <a class="back" href="#top">↑ Back to top</a>
       </div>
       <div class="wa-grid">
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa3-img1">
-            <img alt="Artifact 01">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa3-img1"></label>
+        <a class="wa-card wa-card-link" href="https://docs.google.com/document/d/11WhZ6APETBrPJnStIFaKDraS4uzhB3Ezoj0B7HRyCT4/edit?usp=sharing" target="_blank" rel="noopener" aria-label="Open project file for WA3-IMG1">
+          <div class="wa-photo">
+            <img src="https://lh3.googleusercontent.com/sgi-eph/AG6TpeTeikfoyetA02uGzroGlgOSys31C_waJFaj2FJ2l2cK8iOeFsrw932l8L5H9Z95JHsp9-Q9mp7dDYTa-0n5bzK7n81U_Sl6lCcX-EwOyKLtYn4SsCYrvK-VgBsZ-OnPvyJtXU1jUNbaOLl6uhZQk-ptIRqi150DQAk=s1157" alt="Artifact 01" loading="lazy">
           </div>
-          <div class="wa-card-title"><strong>Artifact 01</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa3-img2">
-            <img alt="Artifact 02">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa3-img2"></label>
+          <div class="wa-card-title"><strong>Design Log 1</strong><span>ChemE 103</span></div>
+          <div class="wa-card-desc">Introduces the concept of producing alternative flour from locally available plants to address food security and sustainability concerns.</div>
+        </a>
+        <a class="wa-card wa-card-link" href="https://docs.google.com/document/d/1c_90Cd7v6CePyX81EMSbDRnY2oEN-_C3X9PYAtxc2Nc/edit?usp=drivesdk" target="_blank" rel="noopener" aria-label="Open project file for WA3-IMG2">
+          <div class="wa-photo">
+            <img src="https://lh3.googleusercontent.com/sgi-eph/AG6TpeQ80fWMbBPGprbgGA7_8GFjoqdLl5-Ogn_z7uYQ_QYFQVDNj-MH6XIKHN8-jTZHlPfUmuiPQr-WUtWW2BBUzVTy-ua6c8Hzo1gML7QfSt8QhzLpx1vGLmaUPVV8IS9KrIWDizaFpT9qoWIkCml4dxvrcRTbKn_D=s1157" alt="Artifact 02" loading="lazy">
           </div>
-          <div class="wa-card-title"><strong>Artifact 02</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa3-img3">
-            <img alt="Artifact 03">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa3-img3"></label>
-          </div>
-          <div class="wa-card-title"><strong>Artifact 03</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa3-img4">
-            <img alt="Artifact 04">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa3-img4"></label>
-          </div>
-          <div class="wa-card-title"><strong>Artifact 04</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article></div>
+          <div class="wa-card-title"><strong>Design Log 2</strong><span>ChemE 103</span></div>
+          <div class="wa-card-desc">Establishes the product's intended functions, design specifications, required materials, and proposed production methods.</div>
+        </a>
+      </div>
     </section>
     <section class="wa-section" id="wa4">
       <div class="wa-heading">
-        <div><div class="wa-top">Work Area 04</div><h2>WA4 — Work Area 04</h2><p>Add a short description of this work area.</p></div>
+        <div><div class="wa-top">Work Area 04</div><h2>WA4 — Investigation</h2><p>Conducting experiments, gathering data, and interpreting results to investigate engineering problems.</p></div>
         <a class="back" href="#top">↑ Back to top</a>
       </div>
       <div class="wa-grid">
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa4-img1">
-            <img alt="Artifact 01">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa4-img1"></label>
+        <a class="wa-card wa-card-link" href="https://docs.google.com/document/d/1jXRdO2JvgLSwe-BlCeU-exM20K1XCLPIWRsCnoV4cRg/edit?tab=t.0" target="_blank" rel="noopener" aria-label="Open project file for WA4-IMG1">
+          <div class="wa-photo">
+            <img src="https://lh3.googleusercontent.com/sgi-eph/AG6TpeTLodcME9R3N5Xl7qMHsY9y6oCWj2leTnUnTRBmPxpSmHrFkaG-dPeW0Um9op7mkykm6gYn3xt5KLdfDLInWLcs4e5zRo_Eey3vrsAq7v9kQf8LxuuSbAp_jKr4j_HiibwhXR8G33tegYUODg2-3KV0fE9QOb91deQ=s1157" alt="Artifact 01" loading="lazy">
           </div>
-          <div class="wa-card-title"><strong>Artifact 01</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa4-img2">
-            <img alt="Artifact 02">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa4-img2"></label>
+          <div class="wa-card-title"><strong>Design Log 3</strong><span>ChemE 103</span></div>
+          <div class="wa-card-desc">Presents and evaluates alternative product concepts based on established criteria to determine the most suitable flour formulation.</div>
+        </a>
+        <a class="wa-card wa-card-link" href="https://docs.google.com/document/d/1U8WVZFXVSj_mV7gcpUt9qc7LLKGcctnkVVcT6sFpU24/edit?tab=t.0" target="_blank" rel="noopener" aria-label="Open project file for WA4-IMG2">
+          <div class="wa-photo">
+            <img src="https://lh3.googleusercontent.com/sgi-eph/AG6TpeQbO5orneE5cgdb1K4V9V2BorFWA9cNB5Ye6RvPu-00Pzdi6X3UDXzS32Wl9JqXtXxTVCjqafc23EdDlHl8KP_cGgIs87SkxK4Y_d8Uu9LKhFt7ZtTc7tAOz2F1CGrI1kbRsPzo9LbbDUxastwtF9DKQ1-kUpeF=s1157" alt="Artifact 02" loading="lazy">
           </div>
-          <div class="wa-card-title"><strong>Artifact 02</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa4-img3">
-            <img alt="Artifact 03">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa4-img3"></label>
-          </div>
-          <div class="wa-card-title"><strong>Artifact 03</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa4-img4">
-            <img alt="Artifact 04">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa4-img4"></label>
-          </div>
-          <div class="wa-card-title"><strong>Artifact 04</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article></div>
+          <div class="wa-card-title"><strong>Design Log 4</strong><span>ChemE 103</span></div>
+          <div class="wa-card-desc">Outlines the experimental procedures and evaluation criteria for assessing the flour's physical and functional properties.</div>
+        </a>
+        </div>
     </section>
     <section class="wa-section" id="wa5">
       <div class="wa-heading">
-        <div><div class="wa-top">Work Area 05</div><h2>WA5 — Work Area 05</h2><p>Add a short description of this work area.</p></div>
+        <div><div class="wa-top">Work Area 05</div><h2>WA5 — Digital Tools Usage</h2><p>Utilizing appropriate digital tools and technologies to support engineering calculations, analysis, and problem-solving.</p></div>
         <a class="back" href="#top">↑ Back to top</a>
       </div>
       <div class="wa-grid">
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa5-img1">
-            <img alt="Artifact 01">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa5-img1"></label>
+        <a class="wa-card wa-card-link" href="https://docs.google.com/document/d/1HXhYKLC-kmX5zWU7Q9gOllInQpTFnyFFz8l1vN7DwoM/edit" target="_blank" rel="noopener" aria-label="Open project file for WA5-IMG1">
+          <div class="wa-photo">
+            <img src="https://lh3.googleusercontent.com/sgi-eph/AG6TpeQaBBwtMtVLymtal2wB94U0sR0k0onDXqXAlyHf0h9MYpj1yn1VfB3inyZAceH3tgMHc2hse17gh39j8i3jTYZAyBQYgR0-8Qv_LOnwbEyZiPjeYwPaUrFEsuDIZfyZCMLvnH3QDqj7USAjygwtAN6sCEGMuOqwHto=s1157" alt="Artifact 01" loading="lazy">
           </div>
-          <div class="wa-card-title"><strong>Artifact 01</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa5-img2">
-            <img alt="Artifact 02">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa5-img2"></label>
+          <div class="wa-card-title"><strong>Experiment 8</strong><span>Chem 16.1</span></div>
+          <div class="wa-card-desc">https://docs.google.com/document/d/1HXhYKLC-kmX5zWU7Q9gOllInQpTFnyFFz8l1vN7DwoM/editUtilizes Google Docs to collaboratively complete a laboratory data sheet, organize information, and document experimental results.</div>
+        </a>
+        <a class="wa-card wa-card-link" href="https://drive.google.com/drive/folders/1GSXBLVnZNW07bmPrWb-_p2Sn0vaoaiLP?usp=sharing" target="_blank" rel="noopener" aria-label="Open project file for WA5-IMG2">
+          <div class="wa-photo">
+            <img src="https://lh3.googleusercontent.com/sgi-eph/AG6TpeROdrsGv9GRqu3opEv7TFE8uB-6uW4jbOqDW7BamJ0COsrvNRIRO9uLiho4WRCjbTAIY_DaND5NzEvhP9WzeYZLwgev25n6XorVh1pMHStbLWN-Bek7ibdxMSUVaLuhIxOpfqnIpTOBvNtF-PcK4-gIgRlmGrSjqjI=s1157" alt="Artifact 02" loading="lazy">
           </div>
-          <div class="wa-card-title"><strong>Artifact 02</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa5-img3">
-            <img alt="Artifact 03">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa5-img3"></label>
-          </div>
-          <div class="wa-card-title"><strong>Artifact 03</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa5-img4">
-            <img alt="Artifact 04">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa5-img4"></label>
-          </div>
-          <div class="wa-card-title"><strong>Artifact 04</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article></div>
+          <div class="wa-card-title"><strong>Group Work 2</strong><span>Math 21</span></div>
+          <div class="wa-card-desc">Uses Desmos to verify mathematical solutions and check the accuracy of answers through graphical and computational tools.</div>
+        </a>
+      </div>
     </section>
     <section class="wa-section" id="wa6">
       <div class="wa-heading">
-        <div><div class="wa-top">Work Area 06</div><h2>WA6 — Work Area 06</h2><p>Add a short description of this work area.</p></div>
+        <div><div class="wa-top">Work Area 06</div><h2>WA6 — The
+Engineering
+& The World</h2><p>Understanding the impact of engineering on society, the environment, and the broader world.</p></div>
         <a class="back" href="#top">↑ Back to top</a>
       </div>
       <div class="wa-grid">
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa6-img1">
-            <img alt="Artifact 01">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa6-img1"></label>
+        <a class="wa-card wa-card-link" href="https://drive.google.com/file/d/1SpyWcMs_ScN2-gJvOg2MFVfCJ1sqyqCA/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Open project file for WA6-IMG1">
+          <div class="wa-photo">
+            <img src="https://lh3.googleusercontent.com/sgi-eph/AG6TpeSej-6u2m252nCjs2wB7_mXoJe4Mh0itYeuaEbHX7hNE1pGdScRMUEYSm7lNFRLjXQUIsn4OSTTecJymKALLmCjCLnmdAV1bKxfdtnvANc8zvQDjF3b2mNgIRrhq-xv1YEYn5NrdDOze0C_zsUXmECKuBgMDe-VEA=s1157" alt="Artifact 01" loading="lazy">
           </div>
-          <div class="wa-card-title"><strong>Artifact 01</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa6-img2">
-            <img alt="Artifact 02">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa6-img2"></label>
+          <div class="wa-card-title"><strong>Learning Log 1</strong><span>ChemE 103</span></div>
+          <div class="wa-card-desc">Explores the evolution of Chemical Engineering and its growing role in addressing industrial, societal, and environmental challenges.</div>
+        </a>
+        <a class="wa-card wa-card-link" href="https://drive.google.com/file/d/1yLVeIIl2bm50E_CaDMIUucnNyatDNfCK/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Open project file for WA6-IMG2">
+          <div class="wa-photo">
+            <img src="https://lh3.googleusercontent.com/sgi-eph/AG6TpeSc_ohSf8WnTKC2bGzMKmH54qak6M5kKuqwdg85Yb2JxZcpayYXYGf5xH2ncmj7GEHbShKL029MI8RXK0m2bsC6u7vqhBvEbyDKKrIQ36TPUgtnQV03tw6LI6WtySCzHGEbBqpSUY9IAEYImn3SU_6epFrfzltVpck=s1157" alt="Artifact 02" loading="lazy">
           </div>
-          <div class="wa-card-title"><strong>Artifact 02</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa6-img3">
-            <img alt="Artifact 03">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa6-img3"></label>
+          <div class="wa-card-title"><strong>Learning Log 5</strong><span>ChemE 103</span></div>
+          <div class="wa-card-desc">Highlights the research fields that caught my interest and how I hope to contribute to society through Chemical Engineering.</div>
+        </a>
+        <a class="wa-card wa-card-link" href="https://drive.google.com/file/d/12cPP9UitF9E2IQ4oTJv-iL6Fl4wKIlnN/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Open project file for WA6-IMG3">
+          <div class="wa-photo">
+            <img src="https://lh3.googleusercontent.com/sgi-eph/AG6TpeTwbYgboev1uJUOUEFfgHuSklvG9Cf4765ZeGnqkuSc8wZX7wy2pqkrAGMnKYhn7qq7mLY_ByJSpZea5Sd3un5hhCarIrU2fQs6qg-eKYKH3aa3epKhRdwGHVGSGN5W3W_ZQ29PCGDal07U-Cgh29-49cJUeSSXDQ=s1157" alt="Artifact 03" loading="lazy">
           </div>
-          <div class="wa-card-title"><strong>Artifact 03</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa6-img4">
-            <img alt="Artifact 04">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa6-img4"></label>
-          </div>
-          <div class="wa-card-title"><strong>Artifact 04</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article></div>
+          <div class="wa-card-title"><strong>Learning Log 6</strong><span>ChemE 103</span></div>
+          <div class="wa-card-desc">Explores how Chemical Engineering extends beyond production through sustainability, climate analysis, and research.</div>
+        </a>
     </section>
     <section class="wa-section" id="wa7">
       <div class="wa-heading">
-        <div><div class="wa-top">Work Area 07</div><h2>WA7 — Work Area 07</h2><p>Add a short description of this work area.</p></div>
+        <div><div class="wa-top">Work Area 07</div><h2>WA7 — Ethics</h2><p>Recognizing professional responsibilities and applying ethical principles in engineering practice.</p></div>
         <a class="back" href="#top">↑ Back to top</a>
       </div>
       <div class="wa-grid">
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa7-img1">
-            <img alt="Artifact 01">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa7-img1"></label>
+        <a class="wa-card wa-card-link" href="https://drive.google.com/file/d/1Oj2qfaf86vpkC1ucySQkpv6-9fbSjovz/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Open project file for WA7-IMG1">
+          <div class="wa-photo">
+            <img src="https://lh3.googleusercontent.com/sgi-eph/AG6TpeRaxBojNmG1aONLIyQKeZUAu4b18xM1mMvAR2WOBnRosGCI_pIt-u8uYBptfl9cCvSAh6Fhr902w3kuGH0uGajvFY0ZqGhN8R3WrjGW5ozMJ-PB27A8g02aYvWsneIfCGDK2SykzXsC0mk9bFpz1bAKTDAqaljhoyE=s1157" alt="Artifact 01" loading="lazy">
           </div>
-          <div class="wa-card-title"><strong>Artifact 01</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa7-img2">
-            <img alt="Artifact 02">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa7-img2"></label>
-          </div>
-          <div class="wa-card-title"><strong>Artifact 02</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa7-img3">
-            <img alt="Artifact 03">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa7-img3"></label>
-          </div>
-          <div class="wa-card-title"><strong>Artifact 03</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa7-img4">
-            <img alt="Artifact 04">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa7-img4"></label>
-          </div>
-          <div class="wa-card-title"><strong>Artifact 04</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article></div>
+          <div class="wa-card-title"><strong>Learning Log 4</strong><span>ChemE 103</span></div>
+          <div class="wa-card-desc">Reflects on the ethical responsibilities of engineers and the importance of prioritizing public safety and societal welfare.</div>
+        </a>
+       </div>
     </section>
     <section class="wa-section" id="wa8">
       <div class="wa-heading">
-        <div><div class="wa-top">Work Area 08</div><h2>WA8 — Work Area 08</h2><p>Add a short description of this work area.</p></div>
+        <div><div class="wa-top">Work Area 08</div><h2>WA8 — Individual and Collaborative Work</h2><p>Working independently and effectively with others to achieve shared goals and complete engineering tasks.</p></div>
         <a class="back" href="#top">↑ Back to top</a>
       </div>
       <div class="wa-grid">
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa8-img1">
-            <img alt="Artifact 01">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa8-img1"></label>
+        <a class="wa-card wa-card-link" href="https://docs.google.com/document/d/1XgNSB5lLzv_MQTO5YEqfTHPuw5Lj3gVqbQzanvIF5kY/edit?tab=t.0" target="_blank" rel="noopener" aria-label="Open project file for WA8-IMG1">
+          <div class="wa-photo">
+            <img src="https://lh3.googleusercontent.com/sgi-eph/AG6TpeQOrGNkj6xE3VWvRxDmjexFsl-BKEsQGfkW-VouXWLiSa9XnHYcynVan_ZBSOj2yW2R69D-101bzlfq8tQCawi9qcF1lmlTv7aUnlj5zVZO3J86IN24DJ8p0FGNp27A-KGbsE0MxHEt42BwtwSGBHDZfkHwO-jlZw=s1157" alt="Artifact 01" loading="lazy">
           </div>
-          <div class="wa-card-title"><strong>Artifact 01</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa8-img2">
-            <img alt="Artifact 02">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa8-img2"></label>
+          <div class="wa-card-title"><strong>Peer Evaluation</strong><span>Eng 1</span></div>
+          <div class="wa-card-desc">Demonstrates my ability to provide constructive feedback, evaluate a peer's written work, and collaborate with classmates to improve the quality of our essays.</div>
+        </a>
+        <a class="wa-card wa-card-link" href="https://drive.google.com/file/d/15tfwD1SAGL5L6I0WsmAACo38R9AdW7NU/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Open project file for WA8-IMG2">
+          <div class="wa-photo">
+            <img src="https://lh3.googleusercontent.com/sgi-eph/AG6TpeT2-T4n4JdMFvzhb4r7uuCrJPXt82zzxFIJyAxTJipnfvJIVljeNCYdJJYLlrbvy2WkaTj8LxhiKoq8b4pJx__ENqxrqUyim-DA5Ex27ARVPgvCjuXKTqxkORcKI3-BoUDxWvra1VN7gLZT9ryqjHuNmC4O-XJ6zCg=s1157" alt="Artifact 02" loading="lazy">
           </div>
-          <div class="wa-card-title"><strong>Artifact 02</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa8-img3">
-            <img alt="Artifact 03">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa8-img3"></label>
-          </div>
-          <div class="wa-card-title"><strong>Artifact 03</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa8-img4">
-            <img alt="Artifact 04">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa8-img4"></label>
-          </div>
-          <div class="wa-card-title"><strong>Artifact 04</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article></div>
+          <div class="wa-card-title"><strong>Group Work 1</strong><span>Math 21</span></div>
+          <div class="wa-card-desc">Demonstrates my ability to collaborate with classmates in solving mathematical problems, sharing ideas, and contributing to the completion of group exercises.</div>
+        </a>
+    </div>
     </section>
     <section class="wa-section" id="wa9">
       <div class="wa-heading">
-        <div><div class="wa-top">Work Area 09</div><h2>WA9 — Work Area 09</h2><p>Add a short description of this work area.</p></div>
+        <div><div class="wa-top">Work Area 09</div><h2>WA9 — Communication</h2><p>Communicating technical information, ideas, and findings clearly through written, oral, and visual formats.</p></div>
         <a class="back" href="#top">↑ Back to top</a>
       </div>
       <div class="wa-grid">
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa9-img1">
-            <img alt="Artifact 01">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa9-img1"></label>
+        <a class="wa-card wa-card-link" href="https://docs.google.com/document/d/1YCFIFhwBI1Nh5hWU8qCf1Tc69KcjOlgrztqtsXzpJBo/edit?tab=t.0" target="_blank" rel="noopener" aria-label="Open project file for WA9-IMG1">
+          <div class="wa-photo">
+            <img src="https://lh3.googleusercontent.com/sgi-eph/AG6TpeS4pK7M7gloQcGVN6gLRtY8celvR8t1mnG9YPrsrra0dFxBAAEO0qm7Fm6SFU2SICn8dNZIq0uNvuD7Nkt1UqYOfGNmuAW89mwOQBAjNL9vELx3Qq9u8-T2GTNpIBGYM8dkcBTU5h8rdW9D5aBz4L2A9HKjmc7uGzA=s1157" alt="Artifact 01" loading="lazy">
           </div>
-          <div class="wa-card-title"><strong>Artifact 01</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa9-img2">
-            <img alt="Artifact 02">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa9-img2"></label>
+          <div class="wa-card-title"><strong>Design Log 5</strong><span>ChemE 103</span></div>
+          <div class="wa-card-desc">Documents experimental findings, evaluates the flour's properties, and presents the group's progress in preparing the final project outputs.</div>
+        </a>
+        <a class="wa-card wa-card-link" href="PASTE_GOOGLE_DRIVE_FILE_LINK_WA9-IMG2" target="_blank" rel="noopener" aria-label="Open project file for WA9-IMG2">
+          <div class="wa-photo">
+            <img src="https://lh3.googleusercontent.com/sgi-eph/AG6TpeRI64HqxnqsPjVK1qcd_N-s3alxRG_Sk-li5GcMzqOIZJR4CBB4RjnyLVcBnx3DAjedOzLZc2jlNJ8XSV9Qxil9_mL2zhFFSD44ZJ8jLWOtCwzIiaIJAQG7dkeql1ekzOdTWjgkZNMVcR53aKtdehLFDqiOSrg5ug=s1157" alt="Artifact 02" loading="lazy">
           </div>
-          <div class="wa-card-title"><strong>Artifact 02</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa9-img3">
-            <img alt="Artifact 03">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa9-img3"></label>
-          </div>
-          <div class="wa-card-title"><strong>Artifact 03</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa9-img4">
-            <img alt="Artifact 04">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa9-img4"></label>
-          </div>
-          <div class="wa-card-title"><strong>Artifact 04</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article></div>
+          <div class="wa-card-title"><strong>Problem Set 2</strong><span>Chem 16</span></div>
+          <div class="wa-card-desc">Collaborated with two classmates in solving thermochemistry problems, sharing solution strategies, and discussing the application of chemical principles.</div>
+        </a>
+       </div>
     </section>
     <section class="wa-section" id="wa10">
       <div class="wa-heading">
-        <div><div class="wa-top">Work Area 10</div><h2>WA10 — Work Area 10</h2><p>Add a short description of this work area.</p></div>
+        <div><div class="wa-top">Work Area 10</div><h2>WA10 — Project Management</h2><p>Organizing tasks, managing resources, and coordinating activities to accomplish project objectives.</p></div>
         <a class="back" href="#top">↑ Back to top</a>
       </div>
       <div class="wa-grid">
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa10-img1">
-            <img alt="Artifact 01">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa10-img1"></label>
+        <a class="wa-card wa-card-link" href="https://docs.google.com/document/d/1E8CN_mlbnQXwvBHnE4fd3kyzrX3ls7acO1gf2HLKayM/edit?tab=t.0" target="_blank" rel="noopener" aria-label="Open project file for WA10-IMG1">
+          <div class="wa-photo">
+            <img src="https://lh3.googleusercontent.com/sgi-eph/AG6TpeQzQgOHu0sM_pegYIDJb1E73mk6vn8OGuRr7bvNHrjr_nkbvGnoOqccTj94OR0fU_VvuJj_YeT-0jNtq0rIiS66AesabJyAsM6zBKyVQ6Y38P_LF3HrGCBXG5RMTymQwFfYzm0lyTBnG-gtzlHoRanhTz2epsxGgB4=s1157" alt="Artifact 01" loading="lazy">
           </div>
-          <div class="wa-card-title"><strong>Artifact 01</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa10-img2">
-            <img alt="Artifact 02">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa10-img2"></label>
+          <div class="wa-card-title"><strong>Final Design Report</strong><span>ChemE 103</span></div>
+          <div class="wa-card-desc">Consolidates the project's design process, methodology, experimental results, and recommendations for developing an alternative plant-based flour.</div>
+        </a>
+        <a class="wa-card wa-card-link" href="https://docs.google.com/document/d/1n2Xor9mV8UWnE6R9SLOvGgy-83rN8A5U/edit" target="_blank" rel="noopener" aria-label="Open project file for WA10-IMG2">
+          <div class="wa-photo">
+            <img src="https://lh3.googleusercontent.com/sgi-eph/AG6TpeQ5PYLhEOXRmu30-WzWH6ezKao83v3Iw8qOZLZp3FMlrY_Xwm5OrTEicqa9gb3lOwoVfZjXxV6aO6ChWCQthp5wSw-xWWmo0BsBtfIRaSoZeR-8K7xL9yGXJXcU2SK3fMR_xTQQuVng43BDMInrPrFHPTl-Rv0oKg=s1157" alt="Artifact 02" loading="lazy">
           </div>
-          <div class="wa-card-title"><strong>Artifact 02</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa10-img3">
-            <img alt="Artifact 03">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa10-img3"></label>
-          </div>
-          <div class="wa-card-title"><strong>Artifact 03</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa10-img4">
-            <img alt="Artifact 04">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa10-img4"></label>
-          </div>
-          <div class="wa-card-title"><strong>Artifact 04</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article></div>
+          <div class="wa-card-title"><strong>Essay Outline</strong><span>Eng 1</span></div>
+          <div class="wa-card-desc">Demonstrates my ability to organize ideas, structure written content, and plan the development of an essay through a systematic outline.</div>
+        </a>
+      </div>
     </section>
     <section class="wa-section" id="wa11">
       <div class="wa-heading">
-        <div><div class="wa-top">Work Area 11</div><h2>WA11 — Work Area 11</h2><p>Add a short description of this work area.</p></div>
+        <div><div class="wa-top">Work Area 11</div><h2>WA11 — Life-Long Learning</h2><p>Continuously developing knowledge and skills through independent learning, reflection, and professional growth.</p></div>
         <a class="back" href="#top">↑ Back to top</a>
       </div>
       <div class="wa-grid">
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa11-img1">
-            <img alt="Artifact 01">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa11-img1"></label>
+        <a class="wa-card wa-card-link" href="https://drive.google.com/file/d/1y7PSPInkfbTISEB8CFDDYTUDprU_l-q1/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Open project file for WA11-IMG1">
+          <div class="wa-photo">
+            <img src="https://lh3.googleusercontent.com/sgi-eph/AG6TpeRkahJKDB7xYHblfmnQ3msPk-1dumJaZL4vxd12AXrutTbxzXhMzSy6yrqhSqlcGzv7fg5L7uAB6J0_oBwUwhW3KnyGZzey3UqAulooiIml3SUi4n5dwh4tOGzrBGeQkqKXrbLlhDqD3FGcwsV-5XTS1XdtFMcRZw=s1157" alt="Artifact 01" loading="lazy">
           </div>
-          <div class="wa-card-title"><strong>Artifact 01</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa11-img2">
-            <img alt="Artifact 02">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa11-img2"></label>
+          <div class="wa-card-title"><strong>Learning Log 2</strong><span>ChemE 103</span></div>
+          <div class="wa-card-desc">Reflects on my initial career aspirations and the different paths I could pursue as a future chemical engineer.</div>
+        </a>
+        <a class="wa-card wa-card-link" href="https://drive.google.com/file/d/1yNVJNTy6vKbuKP9hmcTGpx9Riz4S5g4d/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Open project file for WA11-IMG2">
+          <div class="wa-photo">
+            <img src="https://lh3.googleusercontent.com/sgi-eph/AG6TpeQBXDMTwdjUHLs3wvU7PBhBfHHgGEnVtYz3RyhcV5iFhFDvqC-29x_eJddNubY-xKzHDJrVt-Efs4ZE2flXgPjnmh4KFKecmrj5M2Q2XBe-DhJ_BESYADW1HCAnJBCX_uQWC4b6RAclmOGmHm3ezoXDYO1j57OSTA=s1157" alt="Artifact 02" loading="lazy">
           </div>
-          <div class="wa-card-title"><strong>Artifact 02</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa11-img3">
-            <img alt="Artifact 03">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa11-img3"></label>
-          </div>
-          <div class="wa-card-title"><strong>Artifact 03</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article>
-        <article class="wa-card">
-          <div class="wa-photo" data-photo="wa11-img4">
-            <img alt="Artifact 04">
-            <div class="wa-placeholder">✦</div>
-            <label class="wa-upload">＋ Add picture<input type="file" accept="image/*" data-photo-input="wa11-img4"></label>
-          </div>
-          <div class="wa-card-title"><strong>Artifact 04</strong><span>2026</span></div>
-          <div class="wa-card-desc">Add a short caption for this artifact.</div>
-        </article></div>
+          <div class="wa-card-title"><strong>Learning Log 3</strong><span>ChemE 103</span></div>
+          <div class="wa-card-desc">Discusses my interests in future ChE courses and professional organizations that can support my growth beyond the classroom.</div>
+        </a>
+     </div>
     </section>
 </main>
 <footer class="footer"><span>Engineering E-Portfolio</span><a href="index.html">← Back to homepage</a></footer>
-<script>
-document.querySelectorAll("[data-photo-input]").forEach(input => {
-  const key = input.getAttribute("data-photo-input");
-  const card = document.querySelector('[data-photo="' + key + '"]');
-  const img = card.querySelector("img");
-  const storageKey = "portfolio-" + key;
-  try {
-    const saved = localStorage.getItem(storageKey);
-    if (saved) { img.src = saved; card.classList.add("has-image"); }
-  } catch(e) {}
-  input.addEventListener("change", () => {
-    const file = input.files && input.files[0];
-    if (!file) return;
-    if (!file.type.startsWith("image/")) { alert("Please choose an image file."); input.value=""; return; }
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        localStorage.setItem(storageKey, reader.result);
-        img.src = reader.result;
-        card.classList.add("has-image");
-      } catch(e) { alert("This image may be too large for browser storage. Please use a smaller image."); }
-    };
-    reader.readAsDataURL(file);
-  });
-});
-</script>
 </body></html>
