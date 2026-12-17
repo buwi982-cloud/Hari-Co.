@@ -198,7 +198,7 @@
     .role-subtitle {
       font-size: clamp(1.15rem, 2vw, 1.45rem);
       font-weight: 600;
-      color: var(--green-bright);
+      color: var(--WHITE);
       margin-top: -6px;
     }
 
@@ -336,35 +336,144 @@
   <header class="topbar">
     <a href="index.html" class="brand-badge">
       <span class="brand-dot"></span>
-      <span>[Your Name / E-Portfolio]</span>
+      <span>gWYSTER'S E-PORTFOLIO</span>
     </a>
     <nav class="nav-links" aria-label="Profile navigation">
       <a href="index.html">E-Portfolio Home</a>
       <a href="aboutme.html" class="active">About Me</a>
-      <a href="#cv-link">CV</a>
-      <a href="#researches-link">Researches</a>
+      <a href="https://drive.google.com/file/d/14MDx7QjccKv3UuRwFokpy8Sx5vCaZPl5/view?usp=sharing">CV</a>
     </nav>
   </header>
 
   <main id="about" class="profile-hero">
-    <!-- Left Visual Column -->
+
     <div class="visual-stage">
       <div class="blob-top" aria-hidden="true"></div>
       <div class="accent-bar" aria-hidden="true"></div>
       <div class="blob-bottom" aria-hidden="true"></div>
-      <div class="portrait-frame">
-        <img
-          src="https://cdn.prod.website-files.com/6b0e2d69d734c9e6a330372c/6b0e30f1c2ac59656befcefb_vantar-hero-portrait.avif"
-          alt="Portrait of [Your Name]"
-        />
-      </div>
+   <div class="portrait-frame">
+    <img src="https://lh3.googleusercontent.com/a/ACg8ocLoajKmNlXwTRHXNxqfiLlGRZbhQJS51B1ILKPrgieo8iNqa9k=s360-c-no" alt="My profile picture">
+  </div>
     </div>
 
-    <!-- Right Intro & Hyperlinks Column -->
     <div class="intro-column">
       <div class="eyebrow">About Me</div>
-      <h1 class="greeting">Hello, I&apos;m <span>[Your Name]</span></h1>
-      <div class="role-subtitle">[Your Program / Role — e.g., BS Student &amp; Researcher]</div>
+      <h1 class="greeting">Hello, I&apos;m <span>Gwyster Lee Magsael</span></span></h1>
+      <div class="role-subtitle">BS Chemical Engineering - Freshman</div>
 
       <p class="bio-copy">
-        [Write your first paragraph here: your background, academic focus, what drives your work, and the kinds of problems or topics
+        Driven by curiosity and a strong foundation in mathematics and research, I continuously seek opportunities to learn, solve problems, and turn ideas into meaningful contributions. From academic competitions to research and community involvement, I strive for growth through every challenge and experience.
+
+      </p>
+    </div>
+  </main>
+
+  <style>
+    .contact-section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 28px 56px;
+    }
+
+    .contact-panel {
+      padding: 30px;
+      background: var(--bg-surface);
+      border: 1px solid var(--green-border);
+      border-radius: 20px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    .contact-heading {
+      margin-bottom: 8px;
+      color: var(--green-bright);
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .contact-intro {
+      margin-bottom: 22px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 16px;
+      border: 1px solid var(--green-border);
+      border-radius: 12px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: color 0.2s ease, background 0.2s ease,
+                  border-color 0.2s ease, transform 0.15s ease;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-link:hover,
+    .contact-link:focus-visible {
+      color: var(--green-bright);
+      background: var(--green-soft);
+      border-color: var(--green-bright);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .contact-link .contact-label {
+      color: var(--green-bright);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 600px) {
+      .contact-section {
+        padding: 0 18px 36px;
+      }
+
+      .contact-panel {
+        padding: 22px 18px;
+      }
+
+      .contact-links {
+        flex-direction: column;
+      }
+
+      .contact-link {
+        width: 100%;
+      }
+    }
+  </style>
+
+  <section class="contact-section" aria-labelledby="contact-heading">
+    <div class="contact-panel">
+      <h2 class="contact-heading" id="contact-heading">Get in Touch</h2>
+      <p class="contact-intro">Feel free to reach out or connect with me.</p>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:gfmagsael1@up.edu.ph">
+          <span class="contact-label">Email</span>
+          <span>gfmagsael1@up.edu.ph</span>
+        </a>
+        <a class="contact-link" href="https://www.facebook.com/gwysterlee.fabrigamagsael.3"
+           target="_blank" rel="noopener noreferrer">
+          <span class="contact-label">Facebook</span>
+          <span>Connect on Facebook</span>
+        </a>
+        <a class="contact-link" href="tel:+639502810358">
+          <span class="contact-label">Mobile</span>
+          <span>+639502810358</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
